@@ -1,0 +1,7 @@
+{
+  "name": "fried-roll-cafe",
+  "private": true,
+  "scripts": {
+    "dev": "node server.js"
+  }
+}

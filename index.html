@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fried Roll Cafe | Freshly Fried, Delivered Daily</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="wrap">
+      <span data-bind="phone"></span>
+      <span class="hide-sm">Free delivery on orders above <b data-bind="freeAbove"></b></span>
+      <span data-bind="hours"></span>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="wrap">
+      <a href="#home" class="brand">
+        <strong>Fried<em>Roll</em></strong>
+        <small>Cafe &amp; Kitchen</small>
+      </a>
+      <div class="emblem" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <circle cx="32" cy="32" r="30"/>
+          <path d="M20 30c-6-1-6-11 2-11 1-8 19-8 20 0 8 0 8 10 2 11v8H20z"/>
+          <path d="M20 43h24M27 31v4M37 31v4"/>
+        </svg>
+      </div>
+      <button class="cart-btn" id="openCart" type="button">
+        Cart <span class="badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="nav">
+    <div class="wrap">
+      <a href="#home">Home</a>
+      <a href="#favourites">Favourites</a>
+      <a href="#story">Our Story</a>
+      <a href="#menu">Menu</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap">
+        <div class="hero-text">
+          <h1>Freshly<span>(Fried Daily)</span></h1>
+          <p>Crisp, golden rolls made to order and delivered hot to your door.</p>
+          <a href="#menu" class="btn btn-soft">Order Now</a>
+        </div>
+        <div class="hero-art">
+          <div class="h1" data-photo="chicken-roll"></div>
+          <div class="h2" data-photo="veg-roll"></div>
+          <div class="h3" data-photo="cutlet"></div>
+          <div class="h4" data-photo="samosa"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="favourites" id="favourites">
+      <div class="wrap">
+        <h2>Our Favourites</h2>
+        <div class="fav-row" id="favRow"></div>
+      </div>
+    </section>
+
+    <section class="story" id="story">
+      <div class="wrap">
+        <div>
+          <h2>Handmade in small batches, fried when you order.</h2>
+          <p>We prepare our fillings every morning and roll each one by hand. Nothing sits under a heat lamp: your food goes into the pan only after your order comes in.</p>
+          <a href="#menu" class="btn">See the Menu</a>
+        </div>
+        <div class="story-art">
+          <div class="s1" data-photo="egg-roll"></div>
+          <div class="s2" data-photo="coffee"></div>
+          <div class="s3" data-photo="cupcake"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu" id="menu">
+      <div class="wrap">
+        <h2 class="script">From our kitchen</h2>
+        <p class="sub">Pick what you like, add it to your cart, and we will bring it to you.</p>
+        <div class="tabs" id="tabs"></div>
+        <div class="grid" id="grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="wrap">
+      <span><b>Fried Roll Cafe</b></span>
+      <span data-bind="address"></span>
+      <span data-bind="phone"></span>
+      <span data-bind="hours"></span>
+      <a href="credits.html">Photo credits</a>
+    </div>
+  </footer>
+
+  <div class="overlay" id="overlay" hidden></div>
+
+  <aside class="drawer" id="drawer" aria-label="Your cart" inert>
+    <div class="drawer-head">
+      <h3>Your Cart</h3>
+      <button type="button" class="x" data-close aria-label="Close">&times;</button>
+    </div>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="drawer-foot" id="cartFoot"></div>
+  </aside>
+
+  <dialog class="modal" id="checkout">
+    <button type="button" class="x" id="closeCheckout" aria-label="Close">&times;</button>
+    <form id="orderForm">
+      <h3>Delivery Details</h3>
+      <label>Name<input name="name" required autocomplete="name"></label>
+      <label>Phone<input name="phone" type="tel" required pattern="[0-9+ \-]{10,15}" title="10 to 15 digits" autocomplete="tel"></label>
+      <label>Address<textarea name="address" rows="3" required autocomplete="street-address"></textarea></label>
+      <label>Payment
+        <select name="payment">
+          <option>Cash on delivery</option>
+          <option>UPI on delivery</option>
+        </select>
+      </label>
+      <label>Note (optional)<input name="note" placeholder="Less spicy, extra chutney..."></label>
+      <p class="total-line" id="checkoutTotal"></p>
+      <button class="btn full" type="submit">Place Order</button>
+    </form>
+    <div id="done" hidden></div>
+  </dialog>
+
+  <script src="js/data.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
