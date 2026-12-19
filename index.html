@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fried Roll Cafe | Freshly Fried, Delivered Daily</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -56,18 +56,27 @@
           <a href="#menu" class="btn btn-soft">Order Now</a>
         </div>
         <div class="hero-art">
-          <div class="h1" data-photo="chicken-roll"></div>
-          <div class="h2" data-photo="veg-roll"></div>
-          <div class="h3" data-photo="cutlet"></div>
-          <div class="h4" data-photo="samosa"></div>
+          <div class="plate" data-photo="veg-roll"></div>
+          <svg class="garnish g1" viewBox="0 0 100 100" aria-hidden="true">
+            <path d="M8 92Q45 70 70 25" fill="none" stroke="#5f9a55" stroke-width="3"/>
+            <path d="M70 25q-4-22 18-22 6 20-18 22zM56 46q-26-4-24-26 24-2 24 26zM55 48q24-12 38 6-18 18-38-6zM34 70q-26 0-28-22 24-4 28 22zM35 72q20-10 34 8-18 16-34-8z"/>
+          </svg>
+          <svg class="garnish g2" viewBox="0 0 100 100" aria-hidden="true">
+            <path d="M8 92Q45 70 70 25" fill="none" stroke="#5f9a55" stroke-width="3"/>
+            <path d="M70 25q-4-22 18-22 6 20-18 22zM56 46q-26-4-24-26 24-2 24 26zM55 48q24-12 38 6-18 18-38-6zM34 70q-26 0-28-22 24-4 28 22zM35 72q20-10 34 8-18 16-34-8z"/>
+          </svg>
         </div>
       </div>
     </section>
 
     <section class="favourites" id="favourites">
       <div class="wrap">
-        <h2>Our Favourites</h2>
-        <div class="fav-row" id="favRow"></div>
+        <h2 class="script">Our Favourites</h2>
+        <p class="sub">The plates our kitchen is proudest of.</p>
+        <div class="fav-layout">
+          <div class="fav-plate" data-photo="cutlet"></div>
+          <div class="fav-row" id="favRow"></div>
+        </div>
       </div>
     </section>
 
@@ -79,9 +88,8 @@
           <a href="#menu" class="btn">See the Menu</a>
         </div>
         <div class="story-art">
-          <div class="s1" data-photo="egg-roll"></div>
-          <div class="s2" data-photo="coffee"></div>
-          <div class="s3" data-photo="cupcake"></div>
+          <div class="s1" data-photo="chicken-roll"></div>
+          <div class="s2" data-photo="shawarma"></div>
         </div>
       </div>
     </section>
