@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Noccio | Peanut butter pasta</title>
 <meta name="description" content="Noccio: peanut butter pasta, bronze-cut, ready nine minutes after you got hungry.">
-<meta name="theme-color" content="#9B1013">
+<meta name="theme-color" content="#B81104">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Serif+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
 <script>
+/* Palette: Milano Red #B81104, Lemon Chiffon #FFFACD. The film and box clips were rendered in the old red/butter, so the #recolor filter below remaps those two colours. */
 /* The scrubbed film needs WebCodecs + OffscreenCanvas and no reduced-motion preference. */
 (function () {
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -18,7 +19,7 @@
 </script>
 <style>
 :root{
-  --red:#9B1013; --butter:#FDE9AE; --deep:#5E070B; --peanut:#C67A2B;
+  --red:#B81104; --butter:#FFFACD; --deep:#7A0B02; --peanut:#C67A2B;
   --pad:clamp(20px,4vw,64px);
   --a:"Anton",Impact,"Arial Narrow",sans-serif;
   --s:"Noto Serif Display",Georgia,serif;
@@ -38,7 +39,7 @@ a{color:inherit}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border:0;border-radius:99px;background:var(--butter);color:var(--red);cursor:pointer;text-decoration:none;transition:background .2s}
-.btn:hover{background:#fff6d8}
+.btn:hover{background:#FFFDE6}
 .btn.red{background:var(--red);color:var(--butter)}
 .btn.red:hover{background:var(--deep)}
 
@@ -48,7 +49,7 @@ a{color:inherit}
 .scrub .track{height:520vh}
 .scrub .stage{position:sticky;top:0;height:100svh;overflow:hidden}
 .scrub.tall .track{height:460vh}
-.stage canvas{display:none;position:absolute;inset:0;width:100%;height:100%}
+.stage canvas{filter:url(#recolor);display:none;position:absolute;inset:0;width:100%;height:100%}
 .scrub .stage canvas{display:block}
 
 .nav{position:absolute;z-index:6;top:0;left:0;right:0;display:flex;align-items:center;gap:clamp(20px,3.4vw,52px);padding:20px var(--pad);color:var(--butter);transition:color .15s}
@@ -67,7 +68,7 @@ a{color:inherit}
 .beat .btn{margin-top:26px}
 
 /* stacked fallback: three panels, each with its own still */
-.still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right;z-index:-1}
+.still{filter:url(#recolor);position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right;z-index:-1}
 html:not(.scrub) .beat{position:relative;isolation:isolate;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:120px var(--pad) 80px;overflow:hidden}
 html:not(.scrub) .b1{background:var(--red)} html:not(.scrub) .b2{background:var(--butter)} html:not(.scrub) .b3{background:var(--red)}
 html:not(.scrub) .tags{display:none}
@@ -101,7 +102,7 @@ html:not(.scrub) .tags{display:none}
 .boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,5vw,88px);margin-top:-2.4vw}
 .card{display:flex;flex-direction:column;position:relative}
 .clip{position:relative;aspect-ratio:1/1.97;cursor:pointer}
-.clip video{position:absolute;left:0;top:0;width:126%;height:auto;aspect-ratio:640/1000;transform:translateX(calc(var(--shift) * -1));mix-blend-mode:darken;pointer-events:none;background:transparent}
+.clip video{position:absolute;left:0;top:0;width:126%;height:auto;aspect-ratio:640/1000;transform:translateX(calc(var(--shift) * -1));mix-blend-mode:darken;filter:url(#recolor);pointer-events:none;background:transparent}
 .card .row{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--red);padding-bottom:10px;font-family:var(--a);text-transform:uppercase;font-style:normal;font-size:24px}
 .card .row h3{font-size:24px}
 .card p{margin:14px 0 22px;max-width:20em;flex:1}
@@ -129,7 +130,7 @@ html:not(.scrub) .tags{display:none}
 /* ---------- bag ---------- */
 dialog#bag{border:0;margin:0 0 0 auto;height:100%;max-height:100%;width:min(440px,100vw);max-width:100vw;background:var(--butter);color:var(--red);padding:28px;font-style:italic}
 dialog#bag[open]{animation:slide .28s cubic-bezier(.2,.7,.2,1)}
-dialog#bag::backdrop{background:#3d0306b3}
+dialog#bag::backdrop{background:#4a0802b3}
 @keyframes slide{from{transform:translateX(100%)}to{transform:none}}
 .bag-top{display:flex;justify-content:space-between;align-items:baseline;gap:20px}
 .bag-top h2{font-size:54px}
@@ -156,6 +157,7 @@ dialog#bag::backdrop{background:#3d0306b3}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="recolor" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.7245 0 0 0 0.2812  0 1.0737 0 0 -0.0007  0 0 1.2968 0 -0.0809  0 0 0 1 0"/></filter></svg>
 <a class="skip" href="#shop">Skip to the pasta</a>
 
 <header class="track" id="top">
