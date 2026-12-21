@@ -47,6 +47,8 @@ document.addEventListener("click", e => {
   if (el.dataset.add) {
     Cart.change(el.dataset.add, 1);
     updateCartBar();
+    const item = MENU.find(m => m.id === el.dataset.add);
+    if (item) addedToast(item);
     el.textContent = "Added ✓";
     setTimeout(() => el.textContent = "Add to Cart", 900);
   } else if (el.dataset.cat) {

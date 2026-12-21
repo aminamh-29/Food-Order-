@@ -6,7 +6,7 @@ function render() {
   const { lines, subtotal, deliveryFee, total } = Cart.lines(MENU);
   if (!lines.length) {
     $("#cartItems").innerHTML = `<p class="empty">Your cart is empty.</p>`;
-    $("#cartFoot").innerHTML = `<a class="btn full" href="index.html#menu">Browse the menu</a>`;
+    $("#cartFoot").innerHTML = `<a class="btn full primary" href="index.html#menu">Browse the menu</a>`;
     return;
   }
   $("#cartItems").innerHTML = lines.map(({ item, qty }) => `
@@ -27,7 +27,7 @@ function render() {
     <div class="sum"><span>Delivery</span><span>${deliveryFee ? money(deliveryFee) : "Free"}</span></div>
     ${toFree > 0 ? `<p class="hint">Add ${money(toFree)} more for free delivery.</p>` : ""}
     <div class="sum big"><span>Total</span><span>${money(total)}</span></div>
-    <button type="button" class="btn full" id="proceed">Proceed to Checkout</button>`;
+    <button type="button" class="btn full primary" id="proceed">Proceed to Checkout</button>`;
 }
 
 document.addEventListener("click", e => {

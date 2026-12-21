@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fried Roll Cafe | Freshly Fried, Delivered Daily</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/flow.css">
 </head>
@@ -25,13 +25,6 @@
         <strong>Fried<em>Roll</em></strong>
         <small>Cafe &amp; Kitchen</small>
       </a>
-      <div class="emblem" aria-hidden="true">
-        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-          <circle cx="32" cy="32" r="30"/>
-          <path d="M20 30c-6-1-6-11 2-11 1-8 19-8 20 0 8 0 8 10 2 11v8H20z"/>
-          <path d="M20 43h24M27 31v4M37 31v4"/>
-        </svg>
-      </div>
       <a class="cart-btn" href="cart.html">Cart <span class="badge" data-cart-count>0</span></a>
     </div>
   </header>
@@ -41,7 +34,7 @@
       <a href="#home">Home</a>
       <a href="#favourites">Favourites</a>
       <a href="#story">Our Story</a>
-      <a href="#menu">Menu</a>
+      <a href="menu.html">Menu</a>
       <a href="#contact">Contact</a>
       <a href="login.html">Account</a>
     </div>
@@ -53,18 +46,10 @@
         <div class="hero-text">
           <h1>Freshly<span>(Fried Daily)</span></h1>
           <p>Crisp, golden rolls made to order and delivered hot to your door.</p>
-          <a href="#menu" class="btn btn-soft">Order Now</a>
+          <a href="#menu" class="btn primary">Order Now</a>
         </div>
         <div class="hero-art">
           <div class="plate" data-photo="veg-roll"></div>
-          <svg class="garnish g1" viewBox="0 0 100 100" aria-hidden="true">
-            <path d="M8 92Q45 70 70 25" fill="none" stroke="#5f9a55" stroke-width="3"/>
-            <path d="M70 25q-4-22 18-22 6 20-18 22zM56 46q-26-4-24-26 24-2 24 26zM55 48q24-12 38 6-18 18-38-6zM34 70q-26 0-28-22 24-4 28 22zM35 72q20-10 34 8-18 16-34-8z"/>
-          </svg>
-          <svg class="garnish g2" viewBox="0 0 100 100" aria-hidden="true">
-            <path d="M8 92Q45 70 70 25" fill="none" stroke="#5f9a55" stroke-width="3"/>
-            <path d="M70 25q-4-22 18-22 6 20-18 22zM56 46q-26-4-24-26 24-2 24 26zM55 48q24-12 38 6-18 18-38-6zM34 70q-26 0-28-22 24-4 28 22zM35 72q20-10 34 8-18 16-34-8z"/>
-          </svg>
         </div>
       </div>
     </section>
@@ -85,7 +70,7 @@
         <div>
           <h2>Handmade in small batches, fried when you order.</h2>
           <p>We prepare our fillings every morning and roll each one by hand. Nothing sits under a heat lamp: your food goes into the pan only after your order comes in.</p>
-          <a href="#menu" class="btn">See the Menu</a>
+          <a href="menu.html" class="btn">See the Menu</a>
         </div>
         <div class="story-art">
           <div class="s1" data-photo="chicken-roll"></div>
@@ -95,12 +80,12 @@
     </section>
 
     <section class="menu" id="menu">
-      <div class="wrap">
+      <div class="wrap sheet">
         <h2 class="script">From our kitchen</h2>
         <p class="sub">Pick what you like, add it to your cart, and we will bring it to you.</p>
         <div class="tabs" id="tabs"></div>
         <div class="grid" id="grid"><p class="empty">Loading menu…</p></div>
-        <a class="btn view-cart" id="viewCart" href="cart.html" hidden>View cart &amp; checkout</a>
+        <a class="btn primary view-cart" id="viewCart" href="cart.html" hidden>View cart &amp; checkout</a>
       </div>
     </section>
   </main>

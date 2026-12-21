@@ -205,7 +205,7 @@ function reveal() { $("#loading").hidden = true; $("#main").hidden = false; }
   }
 
   $("#summary").innerHTML = `
-    <summary>Order summary &middot; ${cartInfo.lines.reduce((t, l) => t + l.qty, 0)} items &middot; <b>${money(cartInfo.total)}</b></summary>
+    <summary>Order summary &middot; ${(n => n + (n === 1 ? " item" : " items"))(cartInfo.lines.reduce((t, l) => t + l.qty, 0))} &middot; <b>${money(cartInfo.total)}</b></summary>
     ${cartInfo.lines.map(({ item, qty }) => `<div class="sum"><span>${qty} × ${escapeHtml(item.name)}</span><span>${money(item.price * qty)}</span></div>`).join("")}
     <div class="sum"><span>Delivery</span><span>${cartInfo.deliveryFee ? money(cartInfo.deliveryFee) : "Free"}</span></div>`;
 

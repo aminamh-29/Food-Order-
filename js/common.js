@@ -4,6 +4,26 @@ const money = n => SHOP.currency + n;
 const escapeHtml = s => String(s ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const picture = m => m.photo ? `<img src="${escapeHtml(m.photo)}" alt="${escapeHtml(m.name)}">` : ART.draw(m.art || "roll");
 
+// ---------- "added to cart" notice ----------
+let toastTimer;
+function toast(html) {
+  let el = $("#toast");
+  if (!el) {
+    el = document.createElement("div");
+    el.id = "toast"; el.className = "toast"; el.setAttribute("role", "status"); el.setAttribute("aria-live", "polite");
+    document.body.appendChild(el);
+  }
+  el.innerHTML = html;
+  void el.offsetWidth; // restart the transition if it is already showing
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
+}
+const addedToast = m => {
+  const n = Cart.count();
+  toast(`<span class="tick" aria-hidden="true">✓</span><span><b>${escapeHtml(m.name)}</b> added to your cart<br><small>${n} item${n === 1 ? "" : "s"} in cart</small></span><a href="cart.html">View cart</a>`);
+};
+
 // ---------- cart (kept in the browser; { itemId: quantity }) ----------
 const Cart = {
   get() {
