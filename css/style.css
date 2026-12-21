@@ -203,3 +203,17 @@ a { color: inherit; }
 .sheet .btn { border-color: rgba(140, 31, 43, .55); }
 .sheet .btn:hover, .sheet .btn.primary { border-color: #8c1f2b; }
 .toast { border: 1px solid rgba(90, 21, 25, .25); border-left: 3px solid #8c1f2b; }
+
+/* Home menu: compact cards, small sharp photos */
+#menu .grid { grid-template-columns: repeat(6, 1fr); gap: 26px 16px; }
+#menu .card { gap: 3px; }
+#menu .card .pic { margin-bottom: 8px; border-radius: 10px; }
+#menu .card .pic img { aspect-ratio: 1; width: 100%; height: auto; image-rendering: auto; border-radius: 10px; box-shadow: 0 8px 18px rgba(60, 20, 20, .22); }
+#menu .card h4 { font-size: .86rem; line-height: 1.25; }
+#menu .card p:empty { display: none; }
+#menu .card p { font-size: .72rem; line-height: 1.4; }
+#menu .card .row { margin-top: 6px; gap: 6px; }
+#menu .card .row b { font-size: .9rem; }
+#menu .card .row .btn { padding: 6px 9px; font-size: .56rem; letter-spacing: 1px; }
+@media (max-width: 1000px) { #menu .grid { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 700px) { #menu .grid { grid-template-columns: repeat(2, 1fr); gap: 22px 12px; } }

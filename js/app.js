@@ -14,14 +14,13 @@ function renderMenu() {
   $("#tabs").innerHTML = cats.map(c =>
     `<button type="button" class="tab${c === category ? " active" : ""}" data-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>`).join("");
   const shown = MENU.filter(m => category === "All" || m.cat === category);
-  $("#grid").innerHTML = shown.map((m, i) => `
-    <article class="dish ${i % 2 ? "r" : "l"}${m.available === false ? " off" : ""}">
-      <div class="plate">${picture(m)}</div>
+  $("#grid").innerHTML = shown.map(m => `
+    <article class="card${m.available === false ? " off" : ""}">
       <h4>${escapeHtml(m.name)}</h4>
+      <div class="pic">${picture(m)}</div>
       <p>${escapeHtml(m.desc || "")}</p>
-      <div class="dish-buy"><b>${money(m.price)}</b>${addButton(m)}</div>
-    </article>
-`).join("") || `<p class="empty">Nothing here yet.</p>`;
+      <div class="row"><b>${money(m.price)}</b>${addButton(m)}</div>
+    </article>`).join("") || `<p class="empty">Nothing here yet.</p>`;
 }
 
 function renderPage() {
