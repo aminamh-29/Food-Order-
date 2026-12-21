@@ -6,18 +6,36 @@ const picture = m => m.photo ? `<img src="${escapeHtml(m.photo)}" alt="${escapeH
 
 // ---------- "added to cart" notice ----------
 let toastTimer;
-function toast(html) {
+function toast(html, kind) {
   let el = $("#toast");
   if (!el) {
     el = document.createElement("div");
     el.id = "toast"; el.className = "toast"; el.setAttribute("role", "status"); el.setAttribute("aria-live", "polite");
     document.body.appendChild(el);
   }
+  el.className = "toast" + (kind ? " " + kind : "");
+  el.setAttribute("role", kind === "error" ? "alert" : "status");
   el.innerHTML = html;
   void el.offsetWidth; // restart the transition if it is already showing
   el.classList.add("show");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
+  toastTimer = setTimeout(() => el.classList.remove("show"), kind === "error" ? 6000 : 2800);
+}
+// A short message in the site's own style: notify("Saved") or notify("Could not save", "error").
+function notify(msg, kind = "success") {
+  toast(`<span class="tick">${kind === "error" ? "!" : "✓"}</span><span>${escapeHtml(msg)}</span>`, kind);
+}
+// Put a button into (or out of) a "working" state with a spinner, so it can't be pressed twice.
+function busy(btn, on, text) {
+  if (!btn) return;
+  if (on) {
+    if (!btn.classList.contains("busy")) btn.dataset.label = btn.textContent;
+    btn.classList.add("busy"); btn.disabled = true; btn.setAttribute("aria-busy", "true");
+    if (text) btn.textContent = text;
+  } else {
+    btn.classList.remove("busy"); btn.disabled = false; btn.removeAttribute("aria-busy");
+    if (btn.dataset.label) btn.textContent = btn.dataset.label;
+  }
 }
 const addedToast = m => {
   const n = Cart.count();

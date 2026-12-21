@@ -23,11 +23,13 @@ $("#adminGoogle").addEventListener("click", async () => {
 $("#loginForm").addEventListener("submit", async e => {
   e.preventDefault();
   $("#loginErr").textContent = "";
-  try { await Store.signIn($("#email").value.trim(), $("#password").value); }
+  const sb = e.submitter; busy(sb, true, "Signing in…");
+  try { await Store.signIn($("#email").value.trim(), $("#password").value); notify("Signed in"); }
   catch (err) {
     $("#loginErr").textContent = /too-many/.test(err.code) ? "Too many attempts. Wait a few minutes and try again."
       : /network/.test(err.code) ? "Network problem. Check your connection." : "Wrong email or password.";
   }
+  finally { busy(sb, false); }
 });
 $("#signOut").addEventListener("click", () => Store.signOut());
 
@@ -115,17 +117,17 @@ function decideBtns(o) { return o.status === "new"
 
 function orderRow(o) {
   return `<tr class="st-${o.status}" data-id="${escapeHtml(o.id)}">
-    <td><b>${escapeHtml(o.id)}</b></td>
-    <td>${when(o.createdAt)}</td>
-    <td>${escapeHtml(o.name)}</td>
-    <td><a href="tel:+91${escapeHtml(o.phone)}">${escapeHtml(o.phone)}</a></td>
-    <td class="addr">${escapeHtml(o.address)}${o.landmark ? `, ${escapeHtml(o.landmark)}` : ""} – ${escapeHtml(o.pincode)}</td>
-    <td>${locationLinks(o)}</td>
-    <td class="its">${itemsText(o)}</td>
-    <td><b>${money(o.total)}</b></td>
-    <td>${PAY_METHOD[o.payment] || escapeHtml(o.payment || "")}</td>
-    <td><span class="pill ${o.paymentStatus}">${PAY_LABEL[o.paymentStatus] || escapeHtml(o.paymentStatus || "")}</span></td>
-    <td>${statusSelect(o)}</td>
+    <td data-label="Order ID"><b>${escapeHtml(o.id)}</b></td>
+    <td data-label="Date &amp; time">${when(o.createdAt)}</td>
+    <td data-label="Customer">${escapeHtml(o.name)}</td>
+    <td data-label="Mobile"><a href="tel:+91${escapeHtml(o.phone)}">${escapeHtml(o.phone)}</a></td>
+    <td class="addr" data-label="Address">${escapeHtml(o.address)}${o.landmark ? `, ${escapeHtml(o.landmark)}` : ""} – ${escapeHtml(o.pincode)}</td>
+    <td data-label="Location">${locationLinks(o)}</td>
+    <td class="its" data-label="Items">${itemsText(o)}</td>
+    <td data-label="Total"><b>${money(o.total)}</b></td>
+    <td data-label="Payment">${PAY_METHOD[o.payment] || escapeHtml(o.payment || "")}</td>
+    <td data-label="Payment status"><span class="pill ${o.paymentStatus}">${PAY_LABEL[o.paymentStatus] || escapeHtml(o.paymentStatus || "")}</span></td>
+    <td data-label="Order status">${statusSelect(o)}</td>
     <td class="acts"><button type="button" class="btn small" data-detail="${escapeHtml(o.id)}">Details</button>${decideBtns(o)}${payBtn(o)}</td>
   </tr>`;
 }
@@ -153,10 +155,11 @@ function showDetail(id, open = true) {
 $("#closeOrder").addEventListener("click", () => $("#orderDialog").close());
 $("#orderDialog").addEventListener("close", () => { openId = null; });
 
-async function update(id, patch, btn) {
-  if (btn) btn.disabled = true;
-  try { await Store.updateOrder(id, patch); }
-  catch (err) { alert("Could not update: " + err.message); if (btn) btn.disabled = false; renderOrders(); }
+async function update(id, patch, btn, done) {
+  busy(btn, true);
+  try { await Store.updateOrder(id, patch); notify(done || "Order updated"); }
+  catch (err) { notify("Could not update: " + err.message, "error"); renderOrders(); }
+  finally { busy(btn, false); }
 }
 
 document.addEventListener("click", e => {
@@ -164,13 +167,13 @@ document.addEventListener("click", e => {
   if (d) return showDetail(d.dataset.detail);
   const find = key => { const b = e.target.closest(`[data-${key}]`); return b && { b, o: orders.find(x => x.id === b.dataset[key]) }; };
   let m;
-  if ((m = find("accept")) && m.o) return update(m.o.id, { status: "confirmed" }, m.b);
-  if ((m = find("reject")) && m.o) { if (confirm(`Reject and cancel order ${m.o.id}?`)) update(m.o.id, { status: "cancelled" }, m.b); return; }
-  if ((m = find("pay")) && m.o) { if (confirm(`Mark ${m.o.id} (${money(m.o.total)}) as paid?`)) update(m.o.id, { paymentStatus: "paid" }, m.b); }
+  if ((m = find("accept")) && m.o) return update(m.o.id, { status: "confirmed" }, m.b, `Order ${m.o.id} accepted`);
+  if ((m = find("reject")) && m.o) { if (confirm(`Reject and cancel order ${m.o.id}?`)) update(m.o.id, { status: "cancelled" }, m.b, `Order ${m.o.id} rejected`); return; }
+  if ((m = find("pay")) && m.o) { if (confirm(`Mark ${m.o.id} (${money(m.o.total)}) as paid?`)) update(m.o.id, { paymentStatus: "paid" }, m.b, `Payment for ${m.o.id} marked as received`); }
 });
 document.addEventListener("change", e => {
   const s = e.target.closest("[data-status]");
-  if (s) update(s.dataset.status, { status: s.value });
+  if (s) update(s.dataset.status, { status: s.value }, null, `Order ${s.dataset.status}: ${STATUS_LABEL[s.value]}`);
 });
 
 // ---------- menu ----------
@@ -200,7 +203,7 @@ document.addEventListener("click", async e => {
     try {
       if (Store.usingDefaults) await Store.seedMenu();
       await Store.deleteMenuItem(m.id); loadMenu();
-    } catch (err) { alert("Could not delete: " + err.message); }
+    } catch (err) { notify("Could not delete: " + err.message, "error"); }
   }
 });
 

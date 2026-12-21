@@ -147,3 +147,52 @@ main label input[type=file] { margin-top: 8px; font-size: .8rem; }
 .otable .acts { min-width: 150px; max-width: 190px; }
 .otable select { max-width: 150px; }
 .admin .page-head .wrap { width: min(96vw, 1700px); max-width: none; }
+
+/* ---------- order confirmation ---------- */
+#doneStep { text-align: center; }
+.done-tick { width: 64px; height: 64px; margin: 8px auto 14px; border-radius: 50%; background: #6fae8a; color: var(--deep); display: grid; place-items: center; font-size: 2rem; font-weight: 700; animation: pop .45s ease; }
+@keyframes pop { 0% { transform: scale(.4); opacity: 0; } 70% { transform: scale(1.12); } 100% { transform: scale(1); opacity: 1; } }
+.done-sub { color: var(--muted); margin-bottom: 10px; }
+.done-card { text-align: left; border: 1px solid var(--line); padding: 16px 18px; margin: 16px 0; display: grid; gap: 6px; }
+.done-card h3 { font-size: .68rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 4px; }
+#doneStep .pill { margin: 6px 0 18px; text-align: center; }
+#doneStep .btn { margin-top: 10px; }
+
+/* ---------- admin order table on phones and tablets: one card per order ---------- */
+@media (max-width: 1000px) {
+  .table-wrap { border: 0; overflow: visible; }
+  .otable { display: block; min-width: 0; }
+  .otable thead { display: none; }
+  .otable tbody { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); align-items: start; }
+  .otable tr { display: block; border: 1px solid var(--line); padding: 8px 14px 12px; }
+  .otable tr.st-new { border-color: var(--gold); }
+  .otable tr.st-new td:first-child { box-shadow: none; }
+  .otable td { display: flex; gap: 14px; justify-content: space-between; align-items: flex-start; padding: 7px 0; border: 0; text-align: right; }
+  .otable td::before { content: attr(data-label); color: var(--muted); font-size: .62rem; letter-spacing: 1.4px; text-transform: uppercase; text-align: left; flex: none; padding-top: 3px; }
+  .otable td:not([data-label])::before { display: none; }
+  .otable .addr, .otable .its { min-width: 0; max-width: none; }
+  .otable td.acts { justify-content: flex-start; flex-wrap: wrap; max-width: none; padding-top: 12px; }
+  .otable select { max-width: none; }
+  .order-tools input[type=search] { flex-basis: 100%; }
+  .order-tools select { flex: 1 1 140px; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .order-modal { width: 96vw; }
+}
+@media (max-width: 1000px) {
+  .otable td.its { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; }
+  .otable td.its::before { grid-row: 1; grid-column: 1; }
+  .otable td.its > div { grid-column: 2; text-align: right; }
+  .stats .stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+/* keep the whole order table on screen on laptops (1366px and up) */
+@media (min-width: 1001px) {
+  .otable { min-width: 0; font-size: .74rem; }
+  .otable th, .otable td { padding: 10px 7px; }
+  .otable th { letter-spacing: 1px; font-size: .58rem; }
+  .otable .addr { min-width: 150px; max-width: 190px; }
+  .otable .its { min-width: 120px; }
+  .otable .acts { min-width: 0; max-width: 130px; }
+  .otable select { max-width: 128px; padding: 8px 6px; font-size: .78rem; }
+  .otable .pill { padding: 4px 8px; letter-spacing: .8px; font-size: .6rem; }
+  .otable .btn.small { padding: 7px 10px; letter-spacing: 1px; }
+}

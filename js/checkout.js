@@ -145,13 +145,14 @@ $("#place").addEventListener("click", async () => {
     status: "new"
   };
   if (!order.mapsLink) delete order.mapsLink;   // only sent when the customer pasted a link
-  btn.disabled = true; btn.textContent = "Saving your order…"; $("#orderErr").textContent = "";
+  busy(btn, true, "Saving your order…"); $("#orderErr").textContent = "";
   try {
     await withTimeout(Store.saveOrder(order), 20000);
   } catch (err) {
     console.error(err);
-    btn.disabled = false; btn.textContent = label;
+    busy(btn, false);
     $("#orderErr").textContent = "We couldn't save your order. Check your connection and try again. Your cart is safe.";
+    notify("Order not saved. Please try again.", "error");
     return;
   }
   sessionStorage.setItem(LAST, JSON.stringify(order));
@@ -184,18 +185,43 @@ function whatsappText(o) {
 
 function showDone(o) {
   setStep(3);
+  $("#summary").hidden = true;
   const wa = `https://wa.me/91${SHOP.whatsapp}?text=${encodeURIComponent(whatsappText(o))}`;
+  const signedIn = Store.canAuth && Store.uid();
+  const payNote = o.payment === "upi" ? "Payment pending: we'll confirm once your UPI payment is received" : "Cash on Delivery: pay when it arrives";
   $("#doneStep").innerHTML = `
+    <div class="done-tick" aria-hidden="true">✓</div>
     <h2 class="script">Order placed</h2>
-    <p class="big-id">${escapeHtml(o.id)}</p>
-    <p>Thank you, ${escapeHtml(o.name)}. Your order of <b>${money(o.total)}</b> has been saved.</p>
-    <p class="pill ${o.paymentStatus}">${o.payment === "upi" ? "Payment pending: we'll confirm once your UPI payment is received" : "Cash on Delivery: pay when it arrives"}</p>
+    <p class="done-sub">Thank you, ${escapeHtml(o.name)}. Your order has been saved.</p>
+    <p class="big-id" id="orderIdText">${escapeHtml(o.id)}</p>
+    <button type="button" class="linkish center" id="copyId">Copy Order ID</button>
+
+    <div class="done-card">
+      <h3>Your order</h3>
+      ${o.items.map(i => `<div class="sum"><span>${i.qty} × ${escapeHtml(i.name)}</span><span>${money(i.price * i.qty)}</span></div>`).join("")}
+      <div class="sum"><span>Subtotal</span><span>${money(o.subtotal)}</span></div>
+      <div class="sum"><span>Delivery</span><span>${o.deliveryFee ? money(o.deliveryFee) : "Free"}</span></div>
+      <div class="sum big"><span>Total</span><span>${money(o.total)}</span></div>
+    </div>
+    <div class="done-card">
+      <h3>Delivering to</h3>
+      <p><b>${escapeHtml(o.name)}</b> · ${escapeHtml(o.phone)}</p>
+      <p>${escapeHtml(o.address)}${o.landmark ? `, ${escapeHtml(o.landmark)}` : ""} – ${escapeHtml(o.pincode)}</p>
+      ${o.note ? `<p class="hint">Instructions: ${escapeHtml(o.note)}</p>` : ""}
+    </div>
+    <p class="pill ${o.paymentStatus}">${payNote}</p>
     ${waOk
       ? `<a class="btn full wa" id="waBtn" href="${wa}" target="_blank" rel="noopener">Send order on WhatsApp</a>
          <p class="hint">Tap the button to send the order details and your map location straight to the cafe.</p>`
       : `<p class="err">The cafe's WhatsApp number isn't set up yet, so the message can't be prepared. Please call ${escapeHtml(SHOP.phone)} to confirm.</p>`}
+    ${signedIn ? `<a class="btn full" href="orders.html">Track in My orders</a>` : `<p class="hint">Keep your Order ID. You can quote it if you call us about this order.</p>`}
     <a class="btn full" href="index.html">Back to the menu</a>`;
+  $("#copyId").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(o.id); notify("Order ID copied"); }
+    catch { notify("Press and hold the Order ID to copy it", "error"); }
+  });
   show("#doneStep");
+  notify("Order placed. Thank you!");
 }
 
 // ---------- start ----------
@@ -204,7 +230,7 @@ function reveal() { $("#loading").hidden = true; $("#main").hidden = false; }
 (async function init() {
   let menu;
   try { menu = await Store.getMenu(); }
-  catch { $("#loading").textContent = "Could not load the menu. Check your connection and refresh."; return; }
+  catch { $("#loading").classList.remove("loading"); $("#loading").textContent = "Could not load the menu. Check your connection and refresh."; return; }
 
   cartInfo = Cart.lines(menu);
   const last = (() => { try { return JSON.parse(sessionStorage.getItem(LAST)); } catch { return null; } })();

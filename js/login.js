@@ -28,16 +28,21 @@ const ERR = {
   "auth/network-request-failed": "Network problem. Check your connection."
 };
 const fail = e => say(ERR[e.code] ?? "Something went wrong: " + (e.message || e.code));
-const run = async fn => { say(""); try { await fn(); } catch (e) { fail(e); } };
+const run = async (fn, btn, ok) => {
+  say(""); busy(btn, true);
+  try { await fn(); if (ok) notify(ok); }
+  catch (e) { fail(e); if (ERR[e.code] !== "") notify("That didn't work. See the message below.", "error"); }
+  finally { busy(btn, false); }
+};
 
-$("#google").addEventListener("click", () => run(() => Store.signInGoogle()));
+$("#google").addEventListener("click", () => run(() => Store.signInGoogle(), $("#google"), "Signed in"));
 
 let act = "in";
 $("#emailForm").addEventListener("click", e => { if (e.target.dataset.act) act = e.target.dataset.act; });
 $("#emailForm").addEventListener("submit", e => {
   e.preventDefault();
   const email = $("#email").value.trim(), pw = $("#password").value;
-  run(() => act === "up" ? Store.signUpEmail(email, pw) : Store.signIn(email, pw));
+  run(() => act === "up" ? Store.signUpEmail(email, pw) : Store.signIn(email, pw), e.submitter, act === "up" ? "Account created. You are signed in." : "Signed in");
 });
 $("#forgot").addEventListener("click", () => run(async () => {
   const email = $("#email").value.trim();
@@ -50,15 +55,14 @@ $("#phoneForm").addEventListener("submit", e => {
   e.preventDefault();
   const n = $("#phoneNo").value.replace(/\D/g, "");
   if (!/^[6-9]\d{9}$/.test(n)) return say("Enter a valid 10-digit mobile number.");
-  const b = $("#sendCode"); b.disabled = true; b.textContent = "Sending…";
   run(async () => {
-    try { await Store.phoneStart(n, "recaptcha"); $("#phoneForm").hidden = true; $("#codeForm").hidden = false; $("#code").focus(); }
-    finally { b.disabled = false; b.textContent = "Send code"; }
-  });
+    await Store.phoneStart(n, "recaptcha"); $("#phoneForm").hidden = true; $("#codeForm").hidden = false; $("#code").focus();
+    notify("Code sent. Check your SMS.");
+  }, $("#sendCode"));
 });
 $("#codeForm").addEventListener("submit", e => {
   e.preventDefault();
-  run(() => Store.phoneConfirm($("#code").value.trim()));
+  run(() => Store.phoneConfirm($("#code").value.trim()), e.submitter, "Signed in");
 });
 $("#changeNo").addEventListener("click", () => { $("#codeForm").hidden = true; $("#phoneForm").hidden = false; say(""); });
 
