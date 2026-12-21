@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout | Fried Roll Cafe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/flow.css">
+</head>
+<body>
+  <header class="page-head">
+    <div class="wrap">
+      <a href="cart.html" class="back">&larr; Cart</a>
+      <a href="index.html" class="brand"><strong>Fried<em>Roll</em></strong></a>
+      <ol class="steps" aria-label="Order steps">
+        <li class="done">Cart</li><li class="on" id="stepDetails">Details</li><li id="stepPay">Payment</li>
+      </ol>
+    </div>
+  </header>
+
+  <main class="wrap narrow" id="main" hidden>
+    <details class="summary" id="summary"></details>
+
+    <!-- Step 1: who and where -->
+    <div class="account-bar" id="accountBar"></div>
+
+    <form id="detailsForm" novalidate>
+      <h2 class="script">Delivery details</h2>
+
+      <label>Your name
+        <input name="name" id="name" required autocomplete="name" maxlength="60">
+        <span class="err" data-for="name"></span>
+      </label>
+
+      <label>Mobile number
+        <input name="phone" id="phone" type="tel" inputmode="numeric" required autocomplete="tel-national" placeholder="10-digit mobile number">
+        <span class="err" data-for="phone"></span>
+      </label>
+
+      <div class="geo">
+        <button type="button" class="btn full" id="locate">Use my current location</button>
+        <p class="hint" id="geoStatus" role="status"></p>
+      </div>
+
+      <label>Full address
+        <textarea name="address" id="address" rows="3" required autocomplete="street-address" maxlength="300" placeholder="House / flat no., street, area"></textarea>
+        <span class="err" data-for="address"></span>
+      </label>
+
+      <label>Landmark <small>(optional)</small>
+        <input name="landmark" id="landmark" maxlength="100" placeholder="Near temple, opposite bank...">
+      </label>
+
+      <label>Pincode
+        <input name="pincode" id="pincode" inputmode="numeric" required maxlength="6" autocomplete="postal-code" placeholder="6-digit pincode">
+        <span class="err" data-for="pincode"></span>
+      </label>
+
+      <label>Note for the kitchen <small>(optional)</small>
+        <input name="note" id="note" maxlength="150" placeholder="Less spicy, extra chutney...">
+      </label>
+
+      <button class="btn full" type="submit">Continue to payment</button>
+    </form>
+
+    <!-- Step 2: payment -->
+    <section id="payStep" hidden>
+      <h2 class="script">Payment</h2>
+      <p class="total-line">Amount to pay: <b id="payTotal"></b></p>
+
+      <label class="opt"><input type="radio" name="pay" value="cod" checked>
+        <span><b>Cash on Delivery</b><small>Pay in cash when your order arrives.</small></span></label>
+      <label class="opt" id="upiOpt"><input type="radio" name="pay" value="upi">
+        <span><b>UPI</b><small>Scan the QR code or tap to pay with any UPI app.</small></span></label>
+
+      <div id="upiBox" class="upi-box" hidden>
+        <div class="qr" id="qr" role="img" aria-label="UPI payment QR code"></div>
+        <a class="btn full" id="upiLink" href="#">Pay with UPI app</a>
+        <p class="hint">UPI ID: <b id="upiId"></b> <button type="button" class="linkish" id="copyUpi">Copy</button></p>
+        <p class="hint">After paying, tap <b>I have paid, place order</b>. Your order is marked <b>Payment pending</b> until we confirm the money has arrived.</p>
+      </div>
+
+      <p class="err" id="orderErr" role="alert"></p>
+      <button class="btn full" type="button" id="place">Place order</button>
+      <button class="linkish center" type="button" id="backToDetails">&larr; Edit delivery details</button>
+    </section>
+
+    <!-- Step 3: saved -->
+    <section id="doneStep" hidden></section>
+  </main>
+
+  <p class="empty wrap" id="loading">Loading…</p>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/vendor/qrcode.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>

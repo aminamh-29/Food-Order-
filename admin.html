@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Admin | Fried Roll Cafe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/flow.css">
+</head>
+<body class="admin">
+  <header class="page-head">
+    <div class="wrap">
+      <a href="index.html" class="back">&larr; Site</a>
+      <a href="admin.html" class="brand"><strong>Fried<em>Roll</em></strong><small>Admin</small></a>
+      <button type="button" class="linkish" id="signOut" hidden>Sign out</button>
+    </div>
+  </header>
+
+  <main class="wrap narrow" id="loginView" hidden>
+    <h2 class="script">Admin login</h2>
+    <form id="loginForm">
+      <label>Email<input type="email" id="email" required autocomplete="username"></label>
+      <label>Password<input type="password" id="password" required autocomplete="current-password"></label>
+      <p class="err" id="loginErr" role="alert"></p>
+      <button class="btn full" type="submit">Sign in</button>
+      <button class="btn full" type="button" id="adminGoogle" hidden>Sign in with Google</button>
+      <p class="hint" id="demoHint" hidden>Demo mode: use any email and the password <b>demo123</b>.</p>
+    </form>
+  </main>
+
+  <main class="wrap" id="app" hidden>
+    <div class="tabs">
+      <button type="button" class="tab active" data-view="orders">Orders <span class="badge" id="newCount">0</span></button>
+      <button type="button" class="tab" data-view="menu">Menu items</button>
+    </div>
+
+    <section id="ordersView">
+      <div class="filters" id="filters"></div>
+      <p class="err" id="ordersErr" role="alert"></p>
+      <div id="orders"></div>
+    </section>
+
+    <section id="menuView" hidden>
+      <div class="menu-actions">
+        <button type="button" class="btn small" id="addItem">+ Add item</button>
+        <button type="button" class="btn small" id="seed" hidden>Load starter menu into database</button>
+      </div>
+      <p class="hint" id="seedHint" hidden>Your database menu is empty, so customers currently see the starter menu. Load it to start editing, or just add your own items.</p>
+      <div id="menuList"></div>
+    </section>
+  </main>
+
+  <dialog class="modal" id="itemDialog">
+    <button type="button" class="x" id="closeItem" aria-label="Close">&times;</button>
+    <form id="itemForm">
+      <h3 id="itemTitle">Menu item</h3>
+      <label>Name<input name="name" required maxlength="60"></label>
+      <label>Category<input name="cat" required maxlength="30" list="cats" placeholder="Rolls, Snacks, Drinks..."></label>
+      <datalist id="cats"></datalist>
+      <label>Price (₹)<input name="price" type="number" min="1" max="100000" step="1" required inputmode="numeric"></label>
+      <label>Description<input name="desc" maxlength="140"></label>
+      <label>Photo <small>(upload, or paste an image link / path such as images/samosa.jpg)</small>
+        <input name="photoFile" type="file" accept="image/*">
+        <input name="photo" placeholder="https://... or images/..." maxlength="200000">
+      </label>
+      <div class="photo-preview" id="photoPreview"></div>
+      <label class="check"><input type="checkbox" name="available" checked> Available (untick for “Sold out”)</label>
+      <label class="check"><input type="checkbox" name="fav"> Show under “Our Favourites”</label>
+      <p class="err" id="itemErr" role="alert"></p>
+      <button class="btn full" type="submit">Save item</button>
+    </form>
+  </dialog>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

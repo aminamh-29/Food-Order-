@@ -1,17 +1,7 @@
-// Edit this file to change shop details, prices and menu items.
-const SHOP = {
-  currency: "₹",
-  phone: "+91 00000 00000",
-  address: "Your street, your town",
-  hours: "Open daily 10 AM – 10 PM",
-  whatsapp: "",          // e.g. "919812345678" to receive orders on WhatsApp
-  deliveryFee: 40,
-  freeAbove: 400
-};
-
 // art: roll | cutlet | samosa | fries | cupcake | coffee | juice
 // To use a real photo instead, add e.g.  photo: "images/chicken-roll.jpg"
-const MENU = [
+// Starter menu. Once the admin page is in use, the live menu comes from the database.
+const DEFAULT_MENU = [
   { id: "chicken-roll", name: "Chicken Fried Roll", cat: "Rolls",  price: 90,  art: "roll", photo: "images/chicken-roll.jpg",    desc: "Spiced chicken in a crisp golden crumb.", fav: true },
   { id: "egg-roll",     name: "Egg Fried Roll",     cat: "Rolls",  price: 60,  art: "roll", photo: "images/egg-roll.jpg",    desc: "Boiled egg and onion masala, fried crisp." },
   { id: "veg-roll",     name: "Veg Spring Roll",    cat: "Rolls",  price: 70,  art: "roll", photo: "images/veg-roll.jpg",    desc: "Crunchy vegetables in a light wrapper." },

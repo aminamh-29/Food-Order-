@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/flow.css">
 </head>
 <body>
 
@@ -31,9 +32,7 @@
           <path d="M20 43h24M27 31v4M37 31v4"/>
         </svg>
       </div>
-      <button class="cart-btn" id="openCart" type="button">
-        Cart <span class="badge" id="cartCount">0</span>
-      </button>
+      <a class="cart-btn" href="cart.html">Cart <span class="badge" data-cart-count>0</span></a>
     </div>
   </header>
 
@@ -44,6 +43,7 @@
       <a href="#story">Our Story</a>
       <a href="#menu">Menu</a>
       <a href="#contact">Contact</a>
+      <a href="login.html">Account</a>
     </div>
   </nav>
 
@@ -99,7 +99,8 @@
         <h2 class="script">From our kitchen</h2>
         <p class="sub">Pick what you like, add it to your cart, and we will bring it to you.</p>
         <div class="tabs" id="tabs"></div>
-        <div class="grid" id="grid"></div>
+        <div class="grid" id="grid"><p class="empty">Loading menu…</p></div>
+        <a class="btn view-cart" id="viewCart" href="cart.html" hidden>View cart &amp; checkout</a>
       </div>
     </section>
   </main>
@@ -111,42 +112,17 @@
       <span data-bind="phone"></span>
       <span data-bind="hours"></span>
       <a href="credits.html">Photo credits</a>
+      <a href="admin.html">Staff login</a>
     </div>
   </footer>
 
-  <div class="overlay" id="overlay" hidden></div>
 
-  <aside class="drawer" id="drawer" aria-label="Your cart" inert>
-    <div class="drawer-head">
-      <h3>Your Cart</h3>
-      <button type="button" class="x" data-close aria-label="Close">&times;</button>
-    </div>
-    <div class="drawer-body" id="cartItems"></div>
-    <div class="drawer-foot" id="cartFoot"></div>
-  </aside>
-
-  <dialog class="modal" id="checkout">
-    <button type="button" class="x" id="closeCheckout" aria-label="Close">&times;</button>
-    <form id="orderForm">
-      <h3>Delivery Details</h3>
-      <label>Name<input name="name" required autocomplete="name"></label>
-      <label>Phone<input name="phone" type="tel" required pattern="[0-9+ \-]{10,15}" title="10 to 15 digits" autocomplete="tel"></label>
-      <label>Address<textarea name="address" rows="3" required autocomplete="street-address"></textarea></label>
-      <label>Payment
-        <select name="payment">
-          <option>Cash on delivery</option>
-          <option>UPI on delivery</option>
-        </select>
-      </label>
-      <label>Note (optional)<input name="note" placeholder="Less spicy, extra chutney..."></label>
-      <p class="total-line" id="checkoutTotal"></p>
-      <button class="btn full" type="submit">Place Order</button>
-    </form>
-    <div id="done" hidden></div>
-  </dialog>
-
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+  <script src="js/config.js"></script>
   <script src="js/data.js"></script>
   <script src="js/art.js"></script>
+  <script src="js/common.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

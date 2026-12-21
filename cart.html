@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Cart | Fried Roll Cafe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/flow.css">
+</head>
+<body>
+  <header class="page-head">
+    <div class="wrap">
+      <a href="index.html#menu" class="back">&larr; Menu</a>
+      <a href="index.html" class="brand"><strong>Fried<em>Roll</em></strong></a>
+      <ol class="steps" aria-label="Order steps">
+        <li class="on">Cart</li><li>Details</li><li>Payment</li>
+      </ol>
+    </div>
+  </header>
+
+  <main class="wrap narrow">
+    <h2 class="script">Your Cart</h2>
+    <div id="cartItems"><p class="empty">Loading…</p></div>
+    <div id="cartFoot"></div>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/cartpage.js"></script>
+</body>
+</html>

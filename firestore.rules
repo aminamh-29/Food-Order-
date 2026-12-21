@@ -1,0 +1,146 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: menu            Document ID: item id (string, = data.id)
+    //   - id: string (required, = document id)
+    //   - name: string (required, 1-60)
+    //   - cat: string (required, 1-30) - category tab
+    //   - price: number (required, 1-100000)
+    //   - desc: string (optional, <= 140)
+    //   - photo: string (optional, <= 300000; image link, path or small data: URL)
+    //   - art: string (optional, <= 20) - built-in illustration name
+    //   - available: bool (optional)
+    //   - fav: bool (optional)
+    //   - pos: number (optional) - sort position
+    //
+    // Collection: orders          Document ID: order number (string, = data.id)
+    //   - id: string (required, = document id)
+    //   - items: list (required, 1-59 entries of {id,name,price,qty})
+    //   - subtotal, deliveryFee, total: number (required; total = subtotal + deliveryFee)
+    //   - name: string (required, 2-60), phone: string (required, 10 digits, 6-9 first)
+    //   - address: string (required, 8-300), landmark: string (<= 100), note: string (<= 150)
+    //   - pincode: string (required, 6 digits)
+    //   - lat, lng: number or null - GPS location from the browser
+    //   - mapsUrl: string (required, Google Maps https link)
+    //   - payment: 'cod' | 'upi' (immutable)
+    //   - paymentStatus: 'cod' | 'pending' | 'paid' (only the admin changes it)
+    //   - status: 'new' | 'preparing' | 'out' | 'delivered' | 'cancelled' (only the admin changes it)
+    //   - uid: string or null - the customer's Firebase Auth uid, null for guests
+    //   - createdAt: timestamp (required, server time)
+    //
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // The shop owner. Identified by Firebase Auth UID, NOT by email, so nobody can
+    // become admin by signing up with a particular email address.
+    // Replace the value with the UID shown in Firebase console > Authentication > Users.
+    function isAdmin() {
+      return isAuthenticated() && request.auth.uid in ['REPLACE_WITH_ADMIN_UID'];
+    }
+
+    function isDocOwner() {
+      return isAuthenticated() && resource.data.uid == request.auth.uid;
+    }
+
+    function isStr(v, minLen, maxLen) {
+      return v is string && v.size() >= minLen && v.size() <= maxLen;
+    }
+
+    function isOptStr(data, field, maxLen) {
+      return !(field in data) || isStr(data[field], 0, maxLen);
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidMenuItem(data, docId) {
+      return data.keys().hasAll(['id', 'name', 'cat', 'price'])
+        && data.keys().hasOnly(['id', 'name', 'cat', 'price', 'desc', 'photo', 'art', 'available', 'fav', 'pos'])
+        && data.id == docId
+        && isStr(data.name, 1, 60)
+        && isStr(data.cat, 1, 30)
+        && data.price is number && data.price > 0 && data.price <= 100000
+        && isOptStr(data, 'desc', 140)
+        && isOptStr(data, 'photo', 300000)
+        && isOptStr(data, 'art', 20)
+        && (!('available' in data) || data.available is bool)
+        && (!('fav' in data) || data.fav is bool)
+        && (!('pos' in data) || data.pos is number);
+    }
+
+    function isValidNewOrder(data, docId) {
+      return data.keys().hasAll(['id', 'items', 'subtotal', 'deliveryFee', 'total', 'name', 'phone',
+                                 'address', 'landmark', 'pincode', 'note', 'lat', 'lng', 'mapsUrl',
+                                 'payment', 'paymentStatus', 'status', 'uid', 'createdAt'])
+        && data.keys().hasOnly(['id', 'items', 'subtotal', 'deliveryFee', 'total', 'name', 'phone',
+                                'address', 'landmark', 'pincode', 'note', 'lat', 'lng', 'mapsUrl',
+                                'payment', 'paymentStatus', 'status', 'uid', 'createdAt'])
+        && data.id == docId
+        && data.items is list && data.items.size() > 0 && data.items.size() < 60
+        && data.items[0] is map
+        && data.subtotal is number && data.subtotal > 0 && data.subtotal < 1000000
+        && data.deliveryFee is number && data.deliveryFee >= 0 && data.deliveryFee < 10000
+        && data.total is number && data.total == data.subtotal + data.deliveryFee
+        && isStr(data.name, 2, 60)
+        && data.phone is string && data.phone.matches('^[6-9][0-9]{9}$')
+        && isStr(data.address, 8, 300)
+        && isStr(data.landmark, 0, 100)
+        && data.pincode is string && data.pincode.matches('^[1-9][0-9]{5}$')
+        && isStr(data.note, 0, 150)
+        && (data.lat == null || (data.lat is number && data.lat >= -90 && data.lat <= 90))
+        && (data.lng == null || (data.lng is number && data.lng >= -180 && data.lng <= 180))
+        && data.mapsUrl is string && data.mapsUrl.size() < 600
+        && data.mapsUrl.matches('^https://www\\.google\\.com/maps.*')
+        && data.payment in ['cod', 'upi']
+        && ((data.payment == 'cod' && data.paymentStatus == 'cod')
+            || (data.payment == 'upi' && data.paymentStatus == 'pending'))
+        && data.status == 'new'
+        // A guest has uid null. A signed-in customer can only use their own uid.
+        && (data.uid == null || (isAuthenticated() && data.uid == request.auth.uid))
+        && data.createdAt == request.time;
+    }
+
+    // Admin edits: only status and paymentStatus may change, to allowed values.
+    function isValidAdminOrderUpdate() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'paymentStatus'])
+        && request.resource.data.status in ['new', 'preparing', 'out', 'delivered', 'cancelled']
+        && request.resource.data.paymentStatus in ['cod', 'pending', 'paid'];
+    }
+
+    // ===============================================================
+    // Rules
+    // ===============================================================
+
+    // Menu: customers (including guests) must be able to see it. Only the admin edits it.
+    match /menu/{itemId} {
+      allow read: if true;
+      allow create, update: if isAdmin() && isValidMenuItem(request.resource.data, itemId);
+      allow delete: if isAdmin();
+    }
+
+    // Orders
+    match /orders/{orderId} {
+      // Admin sees everything; a signed-in customer sees only their own orders.
+      allow read: if isAdmin() || isDocOwner();
+
+      // Anyone can place an order, but it must be a valid new order.
+      allow create: if isValidNewOrder(request.resource.data, orderId);
+
+      allow update: if isAdmin() && isValidAdminOrderUpdate();
+      allow delete: if isAdmin();
+    }
+
+    // Everything else is denied by default.
+  }
+}

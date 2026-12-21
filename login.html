@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in | Fried Roll Cafe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/flow.css">
+</head>
+<body>
+  <header class="page-head">
+    <div class="wrap">
+      <a href="index.html" class="back">&larr; Menu</a>
+      <a href="index.html" class="brand"><strong>Fried<em>Roll</em></strong></a>
+      <a href="cart.html" class="back">Cart <span class="badge" data-cart-count>0</span></a>
+    </div>
+  </header>
+
+  <main class="wrap narrow">
+    <!-- signed out -->
+    <div id="signedOut" hidden>
+      <h2 class="script">Sign in</h2>
+      <p class="hint">Optional. Signing in saves your details and lets you see your past orders. You can also order as a guest.</p>
+
+      <button type="button" class="btn full" id="google">Continue with Google</button>
+      <p class="or">or</p>
+
+      <form id="emailForm">
+        <label>Email<input type="email" id="email" required autocomplete="username"></label>
+        <label>Password<input type="password" id="password" required minlength="6" autocomplete="current-password"></label>
+        <div class="two">
+          <button class="btn full" type="submit" data-act="in">Sign in</button>
+          <button class="btn full" type="submit" data-act="up">Create account</button>
+        </div>
+        <button type="button" class="linkish center" id="forgot">Forgot password?</button>
+      </form>
+      <p class="or">or</p>
+
+      <form id="phoneForm">
+        <label>Mobile number (we'll text you a code)
+          <input type="tel" id="phoneNo" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" autocomplete="tel-national">
+        </label>
+        <button class="btn full" type="submit" id="sendCode">Send code</button>
+      </form>
+      <form id="codeForm" hidden>
+        <label>6-digit code<input id="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label>
+        <button class="btn full" type="submit">Verify and sign in</button>
+        <button type="button" class="linkish center" id="changeNo">Use a different number</button>
+      </form>
+      <div id="recaptcha"></div>
+
+      <p class="err" id="msg" role="alert"></p>
+      <p class="hint" id="demoNote" hidden>Sign-in needs Firebase to be connected. It isn't available in demo mode.</p>
+    </div>
+
+    <!-- signed in -->
+    <div id="signedIn" hidden>
+      <h2 class="script">Hello</h2>
+      <p id="who" class="big-who"></p>
+      <a class="btn full" id="continueBtn" href="index.html#menu">Continue ordering</a>
+      <a class="btn full" href="orders.html">My orders</a>
+      <button class="linkish center" type="button" id="signOut">Sign out</button>
+    </div>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>
