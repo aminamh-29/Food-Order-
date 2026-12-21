@@ -21,12 +21,12 @@ function render() {
   $("#catJump").innerHTML = cats.map(c => `<a href="#${slug(c)}">${escapeHtml(c)}</a>`).join("");
   $("#menuList").innerHTML = cats.map(c => `
     <section class="menu-cat" id="${slug(c)}">
-      <h2>${escapeHtml(c)}</h2>
-      ${shown.filter(m => (m.cat || "Other") === c).map(m => `
-        <article class="menu-item${m.available === false ? " off" : ""}">
+      <h2><small>Our</small>${escapeHtml(c)}</h2>
+      ${shown.filter(m => (m.cat || "Other") === c).map((m, i) => `
+        <article class="menu-item${i % 2 ? " flip" : ""}${m.available === false ? " off" : ""}">
           <div class="pic">${picture(m)}</div>
-          <div><h4>${escapeHtml(m.name)}${m.fav ? `<span class="tag">Favourite</span>` : ""}</h4><p>${escapeHtml(m.desc || "")}</p></div>
-          <div class="buy"><b>${money(m.price)}</b>${control(m)}</div>
+          <div class="info"><h4>${escapeHtml(m.name)}</h4>${m.fav ? `<span class="tag">Signature</span>` : ""}<p>${escapeHtml(m.desc || "")}</p>
+            <div class="buy"><b>${money(m.price)}</b>${control(m)}</div></div>
         </article>`).join("")}
     </section>`).join("") || `<p class="empty">No dishes match “${escapeHtml(query)}”.</p>`;
   $("#viewCart").hidden = Cart.count() === 0;
