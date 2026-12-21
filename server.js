@@ -15,7 +15,7 @@ http.createServer((req, res) => {
 
   fs.readFile(inside && type ? file : "", (err, data) => {
     if (err) return res.writeHead(404).end("Not found");
-    res.writeHead(200, { "Content-Type": type }).end(data);
+    res.writeHead(200, { "Content-Type": type, "Cache-Control": "no-store" }).end(data);
   });
 }).listen(PORT, "127.0.0.1", () => console.log(`Fried Roll Cafe: http://localhost:${PORT}  (Ctrl+C to stop)`))
   .on("error", e => {

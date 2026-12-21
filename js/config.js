@@ -11,10 +11,10 @@ const SHOP = {
   freeAbove: 400,
 
   // Orders are sent to this WhatsApp number: 10 digits, WITHOUT +91.
-  whatsapp: "XXXXXXXXXX",          // <- replace with your WhatsApp number
+  whatsapp: "8089957854",
 
   // UPI payments go to this ID.
-  upiId: "YOUR-UPI-ID@bank",       // <- replace with your UPI ID
+  upiId: "aminamh2920-1@oksbi",
   upiName: "Fried Roll Cafe"       // name shown in the customer's UPI app
 };
 

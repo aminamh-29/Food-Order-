@@ -152,7 +152,9 @@ if (!Store.live) {
   document.addEventListener("DOMContentLoaded", () => {
     const b = document.createElement("div");
     b.className = "demo-banner";
-    b.textContent = "Demo mode: orders are saved in this browser only. Connect Firebase to receive real orders.";
+    b.textContent = FIREBASE_CONFIG.apiKey
+      ? "Can’t reach Firebase (blocked by an extension, offline, or an old cached page). Orders are saved in this browser only. Try Ctrl+F5."
+      : "Demo mode: orders are saved in this browser only. Connect Firebase to receive real orders.";
     document.body.prepend(b);
   });
 }
