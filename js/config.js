@@ -4,7 +4,7 @@
 const SHOP = {
   name: "Fried Roll Cafe",
   currency: "₹",
-  phone: "+91 00000 00000",
+  phone: "+91 96336 26749  |  +91 90371 57279",
   address: "Your street, your town",
   hours: "Open daily 10 AM – 10 PM",
   deliveryFee: 40,

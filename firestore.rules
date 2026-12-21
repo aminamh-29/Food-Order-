@@ -30,7 +30,7 @@ service cloud.firestore {
     //   - mapsUrl: string (required, Google Maps https link)
     //   - payment: 'cod' | 'upi' (immutable)
     //   - paymentStatus: 'cod' | 'pending' | 'paid' (only the admin changes it)
-    //   - status: 'new' | 'preparing' | 'out' | 'delivered' | 'cancelled' (only the admin changes it)
+    //   - status: 'new' (shown as Pending) | 'confirmed' | 'preparing' | 'ready' | 'out' | 'delivered' | 'cancelled' (only the admin changes it)
     //   - uid: string or null - the customer's Firebase Auth uid, null for guests
     //   - createdAt: timestamp (required, server time)
     //
@@ -116,7 +116,7 @@ service cloud.firestore {
     // Admin edits: only status and paymentStatus may change, to allowed values.
     function isValidAdminOrderUpdate() {
       return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'paymentStatus'])
-        && request.resource.data.status in ['new', 'preparing', 'out', 'delivered', 'cancelled']
+        && request.resource.data.status in ['new', 'confirmed', 'preparing', 'ready', 'out', 'delivered', 'cancelled']
         && request.resource.data.paymentStatus in ['cod', 'pending', 'paid'];
     }
 

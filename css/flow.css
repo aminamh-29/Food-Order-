@@ -111,3 +111,39 @@ main label input[type=file] { margin-top: 8px; font-size: .8rem; }
   .page-head .wrap { grid-template-columns: 1fr auto; }
   .narrow { padding-block: 32px 64px; }
 }
+
+/* admin dashboard: summary cards, tools, order table */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 26px; }
+.stat { border: 1px solid var(--line); padding: 16px 18px; display: grid; gap: 4px; }
+.stat small { color: var(--muted); font-size: .66rem; letter-spacing: 1.6px; text-transform: uppercase; }
+.stat b { font-family: var(--serif); font-weight: 500; font-size: 1.7rem; color: var(--cream); }
+.stat span { color: var(--gold); font-size: .74rem; }
+.order-tools { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 10px; }
+.order-tools input[type=search] { flex: 1 1 260px; padding: 10px 14px; font: inherit; font-size: .9rem; border: 1px solid var(--line); border-radius: 0; background: var(--deep); color: var(--cream); }
+.order-tools input[type=search]:focus, .order-tools select:focus { outline: 0; border-color: var(--gold); }
+.order-tools select, .otable select { padding: 10px; font-size: .88rem; border: 1px solid var(--line); border-radius: 0; background: var(--deep); color: var(--cream); }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); margin-top: 10px; }
+.otable { width: 100%; border-collapse: collapse; font-size: .8rem; min-width: 1300px; }
+.otable th { text-align: left; padding: 12px 12px; font-size: .62rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line); background: rgba(0, 0, 0, .18); position: sticky; top: 0; white-space: nowrap; }
+.otable td { padding: 12px; border-bottom: 1px solid rgba(220, 180, 138, .14); vertical-align: top; }
+.otable td b { font-family: var(--serif); font-weight: 500; letter-spacing: .5px; }
+.otable a { color: var(--gold); text-underline-offset: 3px; }
+.otable .addr { min-width: 200px; max-width: 260px; }
+.otable .its { min-width: 170px; }
+.otable .acts { display: flex; flex-wrap: wrap; gap: 6px; min-width: 190px; }
+.otable tr.st-new td:first-child { box-shadow: inset 3px 0 0 var(--gold); }
+.otable tr.st-delivered td { opacity: .72; }
+.otable tr.st-cancelled td { opacity: .45; }
+.otable td.empty { text-align: center; padding: 40px; color: var(--muted); }
+.btn.danger { border-color: #d98a7e; color: #f0b3a8; }
+.btn.danger:hover { background: #d98a7e; color: var(--deep); }
+.order-modal { width: min(560px, 94vw); }
+.order-modal h3 { font-family: var(--display); font-weight: 400; margin-bottom: 6px; }
+.order-modal p { margin-top: 10px; }
+.order-modal .order-actions { margin-top: 18px; }
+/* the order table needs more room than the rest of the site */
+.admin main.wrap { width: min(96vw, 1700px); max-width: none; }
+.otable { min-width: 1240px; font-size: .78rem; }
+.otable .acts { min-width: 150px; max-width: 190px; }
+.otable select { max-width: 150px; }
+.admin .page-head .wrap { width: min(96vw, 1700px); max-width: none; }

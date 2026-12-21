@@ -1,20 +1,18 @@
 // Admin: sign in, watch orders live, confirm payments, manage the menu.
 ART.install();
 
-let orders = [], menu = [], filter = "all", stopOrders = null, editing = null, photoData = "";
+let orders = [], menu = [], stopOrders = null, editing = null, photoData = "", openId = null, knownIds = null;
+const F = { q: "", status: "all", pay: "all", date: "all" };
 
-const STATUS = [["new", "New"], ["preparing", "Preparing"], ["out", "Out for delivery"], ["delivered", "Delivered"], ["cancelled", "Cancelled"]];
+// "new" is what the database stores for a just-placed order; the admin sees it as Pending.
+const STATUS = [["new", "Pending"], ["confirmed", "Confirmed"], ["preparing", "Preparing"], ["ready", "Ready for Pickup"],
+                ["out", "Out for Delivery"], ["delivered", "Delivered"], ["cancelled", "Cancelled"]];
+const STATUS_LABEL = Object.fromEntries(STATUS);
 const PAY_LABEL = { cod: "Cash on delivery", pending: "Payment pending", paid: "Paid" };
-const FILTERS = [["all", "All"], ["new", "New"], ["pending", "Payment pending"], ["active", "In progress"], ["delivered", "Delivered"], ["cancelled", "Cancelled"]];
-const match = {
-  all: () => true,
-  new: o => o.status === "new",
-  pending: o => o.paymentStatus === "pending" && o.status !== "cancelled",
-  active: o => ["new", "preparing", "out"].includes(o.status),
-  delivered: o => o.status === "delivered",
-  cancelled: o => o.status === "cancelled"
-};
-const when = ms => new Date(ms).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+const PAY_METHOD = { cod: "Cash on delivery", upi: "UPI" };
+const when = ms => new Date(ms).toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" });
+const isToday = ms => new Date(ms).toDateString() === new Date().toDateString();
+const safeMaps = u => /^https:\/\/www\.google\.com\/maps/.test(u || "") ? u : "#";
 
 // ---------- sign in ----------
 $("#demoHint").hidden = Store.live;
@@ -43,9 +41,19 @@ Store.onAuth(user => {
 });
 
 function start() {
-  stopOrders = Store.watchOrders(list => { orders = list; $("#ordersErr").textContent = ""; renderOrders(); },
+  knownIds = null;
+  stopOrders = Store.watchOrders(list => {
+    orders = list; $("#ordersErr").textContent = "";
+    // Tell the admin when a new order arrives (not for the first load).
+    if (knownIds) {
+      const fresh = list.filter(o => !knownIds.has(o.id));
+      if (fresh.length) toast(`<b>New order</b> ${escapeHtml(fresh[0].id)} · ${money(fresh[0].total)}`);
+    }
+    knownIds = new Set(list.map(o => o.id));
+    renderOrders();
+  },
     err => { $("#ordersErr").textContent = err.code === "permission-denied"
-      ? "This account is not allowed to read orders. Check the admin email in your Firestore rules." : "Couldn't load orders: " + err.message; });
+      ? "This account is not allowed to read orders. Check the admin ID in your Firestore rules." : "Couldn't load orders: " + err.message; });
   loadMenu();
 }
 
@@ -59,58 +67,110 @@ document.addEventListener("click", e => {
 });
 
 // ---------- orders ----------
-function renderOrders() {
-  $("#newCount").textContent = orders.filter(match.new).length;
-  document.title = (orders.filter(match.new).length ? `(${orders.filter(match.new).length}) ` : "") + "Admin | Fried Roll Cafe";
-  $("#filters").innerHTML = FILTERS.map(([k, label]) =>
-    `<button type="button" class="tab${k === filter ? " active" : ""}" data-filter="${k}">${label} (${orders.filter(match[k]).length})</button>`).join("");
-  const list = orders.filter(match[filter]);
-  $("#orders").innerHTML = list.map(orderCard).join("") || `<p class="empty">No orders here.</p>`;
+$("#fStatus").innerHTML = `<option value="all">All statuses</option>` + STATUS.map(([v, l]) => `<option value="${v}">${l}</option>`).join("");
+$("#orderSearch").addEventListener("input", e => { F.q = e.target.value.trim().toLowerCase(); renderOrders(); });
+for (const [id, key] of [["#fStatus", "status"], ["#fPay", "pay"], ["#fDate", "date"]])
+  $(id).addEventListener("change", e => { F[key] = e.target.value; renderOrders(); });
+
+function stats() {
+  const live = orders.filter(o => o.status !== "cancelled");
+  const sales = orders.filter(o => o.status === "delivered").reduce((t, o) => t + o.total, 0);
+  const pend = live.filter(o => o.paymentStatus === "pending");
+  const cards = [
+    ["Today's orders", orders.filter(o => isToday(o.createdAt)).length, ""],
+    ["Total orders", orders.length, ""],
+    ["Total sales", money(sales), "delivered orders"],
+    ["Pending payments", pend.length, money(pend.reduce((t, o) => t + o.total, 0))],
+    ["Completed orders", orders.filter(o => o.status === "delivered").length, ""]
+  ];
+  $("#stats").innerHTML = cards.map(([l, v, n]) => `<div class="stat"><small>${l}</small><b>${v}</b>${n ? `<span>${n}</span>` : ""}</div>`).join("");
 }
 
-function orderCard(o) {
+function visible(o) {
+  return (F.status === "all" || o.status === F.status) &&
+  (F.pay === "all" || o.payment === F.pay) &&
+  (F.date === "all" || isToday(o.createdAt)) &&
+  (!F.q || o.id.toLowerCase().includes(F.q) || (o.name || "").toLowerCase().includes(F.q));
+}
+
+function renderOrders() {
+  const pending = orders.filter(o => o.status === "new").length;
+  $("#newCount").textContent = pending;
+  document.title = (pending ? `(${pending}) ` : "") + "Admin | Fried Roll Cafe";
+  stats();
+  const list = orders.filter(visible);
+  $("#orderCount").textContent = `Showing ${list.length} of ${orders.length} orders`;
+  $("#orders").innerHTML = list.map(orderRow).join("") || `<tr><td colspan="12" class="empty">No orders match.</td></tr>`;
+  if (openId) showDetail(openId, false);
+}
+
+function itemsText(o) { return o.items.map(i => `<div>${i.qty} × ${escapeHtml(i.name)}</div>`).join(""); }
+function locationLinks(o) { return `<a href="${escapeHtml(safeMaps(o.mapsUrl))}" target="_blank" rel="noopener">${o.lat != null ? "GPS location" : "Find on map"}</a>` +
+  (/^https:\/\//.test(o.mapsLink || "") ? `<br><a href="${escapeHtml(o.mapsLink)}" target="_blank" rel="noopener">Customer's map link</a>` : ""); }
+function statusSelect(o) { return `<select data-status="${escapeHtml(o.id)}" aria-label="Order status">${STATUS.map(([v, l]) => `<option value="${v}"${v === o.status ? " selected" : ""}>${l}</option>`).join("")}</select>`; }
+function canPay(o) { return o.paymentStatus !== "paid" && o.status !== "cancelled"; }
+function payBtn(o) { return canPay(o) ? `<button type="button" class="btn small gold" data-pay="${escapeHtml(o.id)}">${o.payment === "upi" ? "Confirm payment" : "Mark cash received"}</button>` : ""; }
+function decideBtns(o) { return o.status === "new"
+  ? `<button type="button" class="btn small" data-accept="${escapeHtml(o.id)}">Accept</button><button type="button" class="btn small danger" data-reject="${escapeHtml(o.id)}">Reject</button>` : ""; }
+
+function orderRow(o) {
+  return `<tr class="st-${o.status}" data-id="${escapeHtml(o.id)}">
+    <td><b>${escapeHtml(o.id)}</b></td>
+    <td>${when(o.createdAt)}</td>
+    <td>${escapeHtml(o.name)}</td>
+    <td><a href="tel:+91${escapeHtml(o.phone)}">${escapeHtml(o.phone)}</a></td>
+    <td class="addr">${escapeHtml(o.address)}${o.landmark ? `, ${escapeHtml(o.landmark)}` : ""} – ${escapeHtml(o.pincode)}</td>
+    <td>${locationLinks(o)}</td>
+    <td class="its">${itemsText(o)}</td>
+    <td><b>${money(o.total)}</b></td>
+    <td>${PAY_METHOD[o.payment] || escapeHtml(o.payment || "")}</td>
+    <td><span class="pill ${o.paymentStatus}">${PAY_LABEL[o.paymentStatus] || escapeHtml(o.paymentStatus || "")}</span></td>
+    <td>${statusSelect(o)}</td>
+    <td class="acts"><button type="button" class="btn small" data-detail="${escapeHtml(o.id)}">Details</button>${decideBtns(o)}${payBtn(o)}</td>
+  </tr>`;
+}
+
+// Details panel: refreshes by itself while open, as orders change.
+function showDetail(id, open = true) {
+  const o = orders.find(x => x.id === id);
+  if (!o) { $("#orderDialog").open && $("#orderDialog").close(); openId = null; return; }
+  openId = id;
   const wa = `https://wa.me/91${o.phone}?text=${encodeURIComponent(`Hello ${o.name}, this is ${SHOP.name} about your order ${o.id}.`)}`;
-  const canConfirm = o.paymentStatus !== "paid" && o.status !== "cancelled";
-  return `
-  <article class="order ${o.status}" data-id="${escapeHtml(o.id)}">
-    <div class="order-top">
-      <b>${escapeHtml(o.id)}</b><span>${when(o.createdAt)}</span>
-      <span class="pill ${o.paymentStatus}">${PAY_LABEL[o.paymentStatus] || o.paymentStatus}${o.payment === "upi" ? " · UPI" : ""}</span>
-    </div>
+  $("#orderDetail").innerHTML = `
+    <h3>Order ${escapeHtml(o.id)}</h3>
+    <p class="hint">${when(o.createdAt)} · <span class="pill ${o.paymentStatus}">${PAY_LABEL[o.paymentStatus] || ""}</span> · ${PAY_METHOD[o.payment] || ""}</p>
     <ul class="items">${o.items.map(i => `<li>${i.qty} × ${escapeHtml(i.name)} <span>${money(i.price * i.qty)}</span></li>`).join("")}
+      <li>Subtotal <span>${money(o.subtotal)}</span></li>
       <li>Delivery <span>${o.deliveryFee ? money(o.deliveryFee) : "Free"}</span></li>
       <li class="tot">Total <span>${money(o.total)}</span></li></ul>
     <p><b>${escapeHtml(o.name)}</b> · <a href="tel:+91${escapeHtml(o.phone)}">${escapeHtml(o.phone)}</a> · <a href="${wa}" target="_blank" rel="noopener">WhatsApp customer</a></p>
-    <p>${escapeHtml(o.address)}${o.landmark ? `, Landmark: ${escapeHtml(o.landmark)}` : ""} – ${escapeHtml(o.pincode)}
-      · <a href="${escapeHtml(/^https:\/\/www\.google\.com\/maps/.test(o.mapsUrl) ? o.mapsUrl : "#")}" target="_blank" rel="noopener">${o.lat != null ? "Open GPS location" : "Find on map"}</a></p>
-    ${/^https:\/\//.test(o.mapsLink || "") ? `<p class="hint">Customer's map link: <a href="${escapeHtml(o.mapsLink)}" target="_blank" rel="noopener">Open in Google Maps</a></p>` : ""}
+    <p>${escapeHtml(o.address)}${o.landmark ? `, Landmark: ${escapeHtml(o.landmark)}` : ""} – ${escapeHtml(o.pincode)}</p>
+    <p>${locationLinks(o).replace("<br>", " · ")}</p>
     ${o.note ? `<p class="hint">Delivery instructions: ${escapeHtml(o.note)}</p>` : ""}
-    <div class="order-actions">
-      ${canConfirm ? `<button type="button" class="btn small gold" data-pay="${escapeHtml(o.id)}">${o.payment === "upi" ? "Confirm payment received" : "Mark cash received"}</button>` : ""}
-      <select data-status="${escapeHtml(o.id)}" aria-label="Order status">
-        ${STATUS.map(([v, l]) => `<option value="${v}"${v === o.status ? " selected" : ""}>${l}</option>`).join("")}
-      </select>
-    </div>
-  </article>`;
+    <div class="order-actions">${decideBtns(o)}${payBtn(o)}${statusSelect(o)}</div>`;
+  if (open && !$("#orderDialog").open) $("#orderDialog").showModal();
+}
+$("#closeOrder").addEventListener("click", () => $("#orderDialog").close());
+$("#orderDialog").addEventListener("close", () => { openId = null; });
+
+async function update(id, patch, btn) {
+  if (btn) btn.disabled = true;
+  try { await Store.updateOrder(id, patch); }
+  catch (err) { alert("Could not update: " + err.message); if (btn) btn.disabled = false; renderOrders(); }
 }
 
-document.addEventListener("click", async e => {
-  const f = e.target.closest("[data-filter]");
-  if (f) { filter = f.dataset.filter; renderOrders(); return; }
-  const p = e.target.closest("[data-pay]");
-  if (p) {
-    const o = orders.find(x => x.id === p.dataset.pay);
-    if (!o || !confirm(`Mark ${o.id} (${money(o.total)}) as paid?`)) return;
-    p.disabled = true;
-    try { await Store.updateOrder(o.id, { paymentStatus: "paid" }); }
-    catch (err) { alert("Could not update: " + err.message); p.disabled = false; }
-  }
+document.addEventListener("click", e => {
+  const d = e.target.closest("[data-detail]");
+  if (d) return showDetail(d.dataset.detail);
+  const find = key => { const b = e.target.closest(`[data-${key}]`); return b && { b, o: orders.find(x => x.id === b.dataset[key]) }; };
+  let m;
+  if ((m = find("accept")) && m.o) return update(m.o.id, { status: "confirmed" }, m.b);
+  if ((m = find("reject")) && m.o) { if (confirm(`Reject and cancel order ${m.o.id}?`)) update(m.o.id, { status: "cancelled" }, m.b); return; }
+  if ((m = find("pay")) && m.o) { if (confirm(`Mark ${m.o.id} (${money(m.o.total)}) as paid?`)) update(m.o.id, { paymentStatus: "paid" }, m.b); }
 });
-document.addEventListener("change", async e => {
+document.addEventListener("change", e => {
   const s = e.target.closest("[data-status]");
-  if (!s) return;
-  try { await Store.updateOrder(s.dataset.status, { status: s.value }); }
-  catch (err) { alert("Could not update: " + err.message); renderOrders(); }
+  if (s) update(s.dataset.status, { status: s.value });
 });
 
 // ---------- menu ----------

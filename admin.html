@@ -38,9 +38,33 @@
     </div>
 
     <section id="ordersView">
-      <div class="filters" id="filters"></div>
+      <div class="stats" id="stats"></div>
+
+      <div class="order-tools">
+        <input type="search" id="orderSearch" placeholder="Search by Order ID or customer name" aria-label="Search orders">
+        <select id="fStatus" aria-label="Filter by order status"></select>
+        <select id="fPay" aria-label="Filter by payment method">
+          <option value="all">All payment methods</option>
+          <option value="cod">Cash on delivery</option>
+          <option value="upi">UPI</option>
+        </select>
+        <select id="fDate" aria-label="Filter by date">
+          <option value="all">All dates</option>
+          <option value="today">Today</option>
+        </select>
+      </div>
+      <p class="hint" id="orderCount" role="status"></p>
       <p class="err" id="ordersErr" role="alert"></p>
-      <div id="orders"></div>
+
+      <div class="table-wrap">
+        <table class="otable">
+          <thead><tr>
+            <th>Order ID</th><th>Date &amp; time</th><th>Customer</th><th>Mobile</th><th>Delivery address</th><th>Location</th>
+            <th>Items</th><th>Total</th><th>Payment</th><th>Payment status</th><th>Order status</th><th>Actions</th>
+          </tr></thead>
+          <tbody id="orders"></tbody>
+        </table>
+      </div>
     </section>
 
     <section id="menuView" hidden>
@@ -52,6 +76,11 @@
       <div id="menuList"></div>
     </section>
   </main>
+
+  <dialog class="modal order-modal" id="orderDialog">
+    <button type="button" class="x" id="closeOrder" aria-label="Close">&times;</button>
+    <div id="orderDetail"></div>
+  </dialog>
 
   <dialog class="modal" id="itemDialog">
     <button type="button" class="x" id="closeItem" aria-label="Close">&times;</button>

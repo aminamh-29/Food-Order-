@@ -1,5 +1,5 @@
 // A signed-in customer's own orders (the database rules only allow reading your own).
-const STATUS_TEXT = { new: "Received", preparing: "Preparing", out: "Out for delivery", delivered: "Delivered", cancelled: "Cancelled" };
+const STATUS_TEXT = { new: "Received", confirmed: "Confirmed", preparing: "Preparing", ready: "Ready for pickup", out: "Out for delivery", delivered: "Delivered", cancelled: "Cancelled" };
 const PAY_TEXT = { cod: "Cash on delivery", pending: "Payment pending", paid: "Paid" };
 let stop = null;
 
