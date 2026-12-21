@@ -1,0 +1,49 @@
+/* Home page menu, laid out like a printed menu poster: red and cream halves split by a wavy line,
+   round plates alternating left and right, and a big MENU word. Scoped to #menu so nothing else changes. */
+#menu { --row: 300px; --plate: 156px; --poster-red: #B81104; --poster-cream: #FFF1DA; }
+#menu .script { color: var(--cream); }
+#menu .sub { color: #e6d3c1; }
+#menu .poster { position: relative; width: min(100%, 800px); margin: 8px auto 0; border-radius: 26px; overflow: hidden; box-shadow: 0 34px 80px rgba(0, 0, 0, .55);
+  background-color: var(--poster-cream);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='340' viewBox='0 0 380 340'%3E%3Cpath fill='%23ff9a6a' fill-opacity='.13' fill-rule='evenodd' d='M62 20a42 42 0 1 0 .01 0zM62 46a16 16 0 1 1-.01 0z'/%3E%3Cpath fill='%23ff9a6a' fill-opacity='.13' d='M170 80c0-30 80-30 80 0 0 8-6 14-14 14h-52c-8 0-14-6-14-14z'/%3E%3Crect fill='%23ff9a6a' fill-opacity='.13' x='158' y='100' width='104' height='16' rx='8'/%3E%3Cpath fill='%23ff9a6a' fill-opacity='.13' fill-rule='evenodd' d='M300 40a30 30 0 1 0 .01 0zM300 58a12 12 0 1 1-.01 0z'/%3E%3Cellipse fill='%23ff9a6a' fill-opacity='.13' cx='84' cy='200' rx='56' ry='34'/%3E%3Cpath fill='%23ff9a6a' fill-opacity='.13' fill-rule='evenodd' d='M230 190a46 46 0 1 0 .01 0zM230 216a20 20 0 1 1-.01 0z'/%3E%3Cellipse fill='%23ff9a6a' fill-opacity='.13' cx='330' cy='170' rx='36' ry='46'/%3E%3Cpath fill='%23ff9a6a' fill-opacity='.13' d='M20 290c0-26 70-26 70 0v12h-70z'/%3E%3Cellipse fill='%23ff9a6a' fill-opacity='.13' cx='190' cy='300' rx='50' ry='26'/%3E%3Cpath fill='%23ff9a6a' fill-opacity='.13' fill-rule='evenodd' d='M320 280a32 32 0 1 0 .01 0zM320 298a14 14 0 1 1-.01 0z'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 680' preserveAspectRatio='none'%3E%3Crect width='100' height='680' fill='%23FFF1DA'/%3E%3Cpolygon points='0,0 50.00,0 51.18,8 52.36,16 53.52,24 54.66,32 55.78,40 56.87,48 57.91,56 58.92,64 59.88,72 60.78,80 61.62,88 62.40,96 63.12,104 63.76,112 64.32,120 64.81,128 65.22,136 65.54,144 65.78,152 65.93,160 66.00,168 65.98,176 65.87,184 65.67,192 65.39,200 65.02,208 64.58,216 64.05,224 63.45,232 62.77,240 62.02,248 61.21,256 60.33,264 59.40,272 58.42,280 57.40,288 56.33,296 55.22,304 54.09,312 52.94,320 51.77,328 50.59,336 49.41,344 48.23,352 47.06,360 45.91,368 44.78,376 43.67,384 42.60,392 41.58,400 40.60,408 39.67,416 38.79,424 37.98,432 37.23,440 36.55,448 35.95,456 35.42,464 34.98,472 34.61,480 34.33,488 34.13,496 34.02,504 34.00,512 34.07,520 34.22,528 34.46,536 34.78,544 35.19,552 35.68,560 36.24,568 36.88,576 37.60,584 38.38,592 39.22,600 40.12,608 41.08,616 42.09,624 43.13,632 44.22,640 45.34,648 46.48,656 47.64,664 48.82,672 50.00,680 0,680' fill='%23B81104'/%3E%3C/svg%3E");
+  background-size: 250px 224px, 100% calc(var(--row) * 2);
+  background-repeat: repeat, repeat-y;
+  background-position: 0 0, 0 var(--row); }
+
+/* the big word that sits where the wave bends, one in each colour */
+#menu .poster-head { position: relative; height: var(--row); pointer-events: none; }
+#menu .poster-head span { position: absolute; font-family: var(--display); font-size: clamp(3.2rem, 11vw, 5.8rem); line-height: 1; letter-spacing: 3px; text-transform: uppercase; }
+#menu .poster-head .w1 { left: 6%; bottom: 34px; color: #fff3e2; text-shadow: 4px 4px 0 rgba(90, 8, 4, .5); }
+#menu .poster-head .w2 { right: 6%; top: 34px; color: var(--poster-red); text-shadow: 4px 4px 0 rgba(184, 17, 4, .16); }
+
+#menu .poster .grid { display: block; text-align: center; }
+#menu .poster .empty { color: #7a2a20; padding: 60px 20px; margin: 0; }
+#menu .dish { height: var(--row); width: 45%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 6px 0; }
+#menu .dish.l { margin-left: 5%; margin-right: auto; color: #fff3e2; }
+#menu .dish.r { margin-left: auto; margin-right: 5%; color: var(--poster-red); }
+#menu .dish .plate { width: var(--plate); height: var(--plate); flex: none; border-radius: 50%; overflow: hidden; border: 7px solid #f8efe2; background: #f8efe2;
+  box-shadow: 0 16px 30px rgba(60, 8, 4, .38); transition: transform .5s ease; }
+#menu .dish .plate img, #menu .dish .plate svg { width: 100%; height: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
+#menu .dish:hover .plate { transform: scale(1.06) rotate(-3deg); }
+#menu .dish h4 { margin-top: 12px; font-family: var(--sans); font-size: .9rem; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; line-height: 1.25; }
+#menu .dish p { margin-top: 4px; font-size: .78rem; font-weight: 400; line-height: 1.45; max-width: 24em; opacity: .9; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+#menu .dish.l p { color: #ffe9d4; }
+#menu .dish.r p { color: #7a2a20; }
+#menu .dish-buy { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+#menu .dish-buy b { font-family: var(--serif); font-weight: 600; font-size: 1.05rem; }
+#menu .dish .btn.small { padding: 7px 16px; font-size: .62rem; letter-spacing: 1.5px; border-radius: 99px; background: transparent; }
+#menu .dish.l .btn.small { color: #fff3e2; border-color: rgba(255, 243, 226, .8); }
+#menu .dish.l .btn.small:hover { background: #fff3e2; color: var(--poster-red); border-color: #fff3e2; }
+#menu .dish.r .btn.small { color: var(--poster-red); border-color: var(--poster-red); }
+#menu .dish.r .btn.small:hover { background: var(--poster-red); color: #fff3e2; }
+#menu .dish.off { opacity: .55; }
+
+@media (max-width: 700px) {
+  #menu { --row: 292px; --plate: 118px; }
+  #menu .poster { border-radius: 18px; }
+  #menu .dish { width: 46%; }
+  #menu .dish h4 { font-size: .74rem; }
+  #menu .dish p { font-size: .7rem; -webkit-line-clamp: 3; }
+  #menu .dish-buy { flex-direction: column; gap: 6px; }
+  #menu .poster-head .w1 { bottom: 28px; } #menu .poster-head .w2 { top: 28px; }
+}

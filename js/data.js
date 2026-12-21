@@ -1,38 +1,121 @@
 // art: roll | cutlet | samosa | fries | cupcake | coffee | juice
-// To use a real photo instead, add e.g.  photo: "images/chicken-roll.jpg"
+// photo: images/menu_item_NNN.jpg  (shown instead of the drawn art)
 // Starter menu. Once the admin page is in use, the live menu comes from the database.
-// Prices are starting values: change them here, or from the admin page once it is set up.
 const DEFAULT_MENU = [
+
+  // Lemon Items
+  { id: "lemon-fresh-lime", name: "Fresh Lime", cat: "Lemon Items", price: 20, art: "juice", photo: "images/menu_item_001.jpg", desc: "" },
+  { id: "lemon-mint-lime", name: "Mint Lime", cat: "Lemon Items", price: 30, art: "juice", photo: "images/menu_item_002.jpg", desc: "" },
+  { id: "lemon-pineapple-lime", name: "Pineapple Lime", cat: "Lemon Items", price: 30, art: "juice", photo: "images/menu_item_003.jpg", desc: "" },
+  { id: "lemon-grape-lime", name: "Grape Lime", cat: "Lemon Items", price: 30, art: "juice", photo: "images/menu_item_004.jpg", desc: "" },
+  { id: "lemon-orange-lime", name: "Orange Lime", cat: "Lemon Items", price: 30, art: "juice", photo: "images/menu_item_005.jpg", desc: "" },
+  { id: "lemon-oregano-lime", name: "Oregano Lime", cat: "Lemon Items", price: 40, art: "juice", photo: "images/menu_item_006.jpg", desc: "" },
+  { id: "lemon-ginger-lime", name: "Ginger Lime", cat: "Lemon Items", price: 30, art: "juice", photo: "images/menu_item_007.jpg", desc: "" },
+  { id: "lemon-ginger-mint", name: "Ginger Mint", cat: "Lemon Items", price: 40, art: "juice", photo: "images/menu_item_008.jpg", desc: "" },
+  { id: "lemon-mango-lime", name: "Mango Lime", cat: "Lemon Items", price: 30, art: "juice", photo: "images/menu_item_009.jpg", desc: "" },
+  { id: "lemon-blue-lime", name: "Blue Lime", cat: "Lemon Items", price: 40, art: "juice", photo: "images/menu_item_010.jpg", desc: "" },
+
+  // Fresh Juice
+  { id: "fresh-watermelon-juice", name: "Watermelon Juice", cat: "Fresh Juice", price: 50, art: "juice", photo: "images/menu_item_011.jpg", desc: "" },
+  { id: "fresh-grape-juice", name: "Grape Juice", cat: "Fresh Juice", price: 60, art: "juice", photo: "images/menu_item_012.jpg", desc: "" },
+  { id: "fresh-pineapple-juice", name: "Pineapple Juice", cat: "Fresh Juice", price: 60, art: "juice", photo: "images/menu_item_013.jpg", desc: "" },
+  { id: "fresh-orange-juice", name: "Orange Juice", cat: "Fresh Juice", price: 70, art: "juice", photo: "images/menu_item_014.jpg", desc: "" },
+  { id: "fresh-sarbath-juice", name: "Sarbath Juice", cat: "Fresh Juice", price: 30, art: "juice", photo: "images/menu_item_015.jpg", desc: "" },
+  { id: "fresh-apple-juice", name: "Apple Juice", cat: "Fresh Juice", price: 80, art: "juice", photo: "images/menu_item_016.jpg", desc: "" },
+  { id: "fresh-anar-juice", name: "Anar Juice", cat: "Fresh Juice", price: 80, art: "juice", photo: "images/menu_item_017.jpg", desc: "" },
+  { id: "fresh-papaya-juice", name: "Papaya Juice", cat: "Fresh Juice", price: 60, art: "juice", photo: "images/menu_item_018.jpg", desc: "" },
+  { id: "fresh-mango-juice", name: "Mango Juice", cat: "Fresh Juice", price: 70, art: "juice", photo: "images/menu_item_019.jpg", desc: "" },
+
+  // Chocolate & Ice Cream
+  { id: "chocolate-oreo", name: "Oreo", cat: "Chocolate & Ice Cream", price: 90, art: "cupcake", photo: "images/menu_item_020.jpg", desc: "" },
+  { id: "chocolate-snickers", name: "Snickers", cat: "Chocolate & Ice Cream", price: 90, art: "cupcake", photo: "images/menu_item_021.jpg", desc: "" },
+  { id: "chocolate-kitkat", name: "KitKat", cat: "Chocolate & Ice Cream", price: 90, art: "cupcake", photo: "images/menu_item_022.jpg", desc: "" },
+  { id: "chocolate-five-star", name: "Five Star", cat: "Chocolate & Ice Cream", price: 90, art: "cupcake", photo: "images/menu_item_023.jpg", desc: "" },
+  { id: "chocolate-galaxy", name: "Galaxy", cat: "Chocolate & Ice Cream", price: 90, art: "cupcake", photo: "images/menu_item_024.jpg", desc: "" },
+  { id: "chocolate-monster", name: "Monster", cat: "Chocolate & Ice Cream", price: 100, art: "cupcake", photo: "images/menu_item_025.jpg", desc: "" },
+  { id: "chocolate-vanilla-ice-cream", name: "Vanilla Ice Cream", cat: "Chocolate & Ice Cream", price: 80, art: "cupcake", photo: "images/menu_item_027.jpg", desc: "" },
+  { id: "chocolate-butter-scotch", name: "Butter Scotch", cat: "Chocolate & Ice Cream", price: 90, art: "cupcake", photo: "images/menu_item_028.jpg", desc: "" },
+  { id: "chocolate-strawberry-ice-cream", name: "Strawberry Ice Cream", cat: "Chocolate & Ice Cream", price: 90, art: "cupcake", photo: "images/menu_item_029.jpg", desc: "" },
+  { id: "chocolate-pista", name: "Pista", cat: "Chocolate & Ice Cream", price: 90, art: "cupcake", photo: "images/menu_item_030.jpg", desc: "" },
+  { id: "chocolate-chocolate", name: "Chocolate", cat: "Chocolate & Ice Cream", price: 90, art: "cupcake", photo: "images/menu_item_031.jpg", desc: "" },
+
+  // Soda Sweet & Salt
+  { id: "soda-lime", name: "Lime", cat: "Soda Sweet & Salt", price: 20, art: "juice", photo: "images/menu_item_032.jpg", desc: "" },
+  { id: "soda-sarbath-soda", name: "Sarbath Soda", cat: "Soda Sweet & Salt", price: 25, art: "juice", photo: "images/menu_item_033.jpg", desc: "" },
+  { id: "soda-chilli", name: "Chilli", cat: "Soda Sweet & Salt", price: 30, art: "juice", photo: "images/menu_item_034.jpg", desc: "" },
+  { id: "soda-pineapple-soda", name: "Pineapple Soda", cat: "Soda Sweet & Salt", price: 60, art: "juice", photo: "images/menu_item_035.jpg", desc: "" },
+  { id: "soda-orange-soda", name: "Orange Soda", cat: "Soda Sweet & Salt", price: 60, art: "juice", photo: "images/menu_item_036.jpg", desc: "" },
+  { id: "soda-grape-soda", name: "Grape Soda", cat: "Soda Sweet & Salt", price: 60, art: "juice", photo: "images/menu_item_037.jpg", desc: "" },
+  { id: "soda-watermelon-soda", name: "Watermelon Soda", cat: "Soda Sweet & Salt", price: 60, art: "juice", photo: "images/menu_item_038.jpg", desc: "" },
+  { id: "soda-raw-mango", name: "Raw Mango", cat: "Soda Sweet & Salt", price: 60, art: "juice", photo: "images/menu_item_039.jpg", desc: "" },
+
+  // Avil Milk
+  { id: "avil-normal", name: "Normal", cat: "Avil Milk", price: 40, art: "cupcake", photo: "images/menu_item_040.jpg", desc: "" },
+  { id: "avil-special", name: "Special", cat: "Avil Milk", price: 50, art: "cupcake", photo: "images/menu_item_041.jpg", desc: "" },
+  { id: "avil-special-fruit", name: "Special Fruit", cat: "Avil Milk", price: 60, art: "cupcake", photo: "images/menu_item_042.jpg", desc: "" },
+  { id: "avil-fruit-and-nut", name: "Fruit & Nut", cat: "Avil Milk", price: 80, art: "cupcake", photo: "images/menu_item_043.jpg", desc: "" },
+
+  // Mojito
+  { id: "mojito-blue", name: "Blue", cat: "Mojito", price: 70, art: "juice", photo: "images/menu_item_044.jpg", desc: "" },
+  { id: "mojito-mint-and-lime", name: "Mint & Lime", cat: "Mojito", price: 70, art: "juice", photo: "images/menu_item_045.jpg", desc: "" },
+  { id: "mojito-green-apple", name: "Green Apple", cat: "Mojito", price: 70, art: "juice", photo: "images/menu_item_046.jpg", desc: "" },
+  { id: "mojito-watermelon-mojito", name: "Watermelon Mojito", cat: "Mojito", price: 70, art: "juice", photo: "images/menu_item_047.jpg", desc: "" },
+  { id: "mojito-strawberry-mojito", name: "Strawberry Mojito", cat: "Mojito", price: 70, art: "juice", photo: "images/menu_item_048.jpg", desc: "" },
+  { id: "mojito-passion-fruit", name: "Passion Fruit", cat: "Mojito", price: 70, art: "juice", photo: "images/menu_item_049.jpg", desc: "" },
+
+  // Milk Shake
+  { id: "milk-chikku", name: "Chikku", cat: "Milk Shake", price: 70, art: "coffee", photo: "images/menu_item_138.jpg", desc: "" },
+  { id: "milk-mango-shake", name: "Mango Shake", cat: "Milk Shake", price: 80, art: "coffee", photo: "images/menu_item_139.jpg", desc: "" },
+  { id: "milk-avocado", name: "Avocado", cat: "Milk Shake", price: 90, art: "coffee", photo: "images/menu_item_140.jpg", desc: "" },
+  { id: "milk-papaya-shake", name: "Papaya Shake", cat: "Milk Shake", price: 70, art: "coffee", photo: "images/menu_item_141.jpg", desc: "" },
+  { id: "milk-sharjah", name: "Sharjah", cat: "Milk Shake", price: 70, art: "coffee", photo: "images/menu_item_142.jpg", desc: "" },
+  { id: "milk-apple-shake", name: "Apple Shake", cat: "Milk Shake", price: 90, art: "coffee", photo: "images/menu_item_143.jpg", desc: "" },
+  { id: "milk-anar-shake", name: "Anar Shake", cat: "Milk Shake", price: 90, art: "coffee", photo: "images/menu_item_144.jpg", desc: "" },
+  { id: "milk-tender", name: "Tender", cat: "Milk Shake", price: 80, art: "coffee", photo: "images/menu_item_145.jpg", desc: "" },
+  { id: "milk-saudi", name: "Saudi", cat: "Milk Shake", price: 90, art: "coffee", photo: "images/menu_item_146.jpg", desc: "" },
+  { id: "milk-fig", name: "Fig", cat: "Milk Shake", price: 90, art: "coffee", photo: "images/menu_item_147.jpg", desc: "" },
+  { id: "milk-cold-coffee", name: "Cold Coffee", cat: "Milk Shake", price: 60, art: "coffee", photo: "images/menu_item_148.jpg", desc: "" },
+  { id: "milk-cold-boost", name: "Cold Boost", cat: "Milk Shake", price: 60, art: "coffee", photo: "images/menu_item_149.jpg", desc: "" },
+  { id: "milk-cold-horlicks", name: "Cold Horlicks", cat: "Milk Shake", price: 60, art: "coffee", photo: "images/menu_item_150.jpg", desc: "" },
+
+  // Falooda
+  { id: "falooda-salad-normal", name: "Salad Normal", cat: "Falooda", price: 70, art: "cupcake", photo: "images/menu_item_062.jpg", desc: "" },
+  { id: "falooda-special-salad", name: "Special Salad", cat: "Falooda", price: 80, art: "cupcake", photo: "images/menu_item_063.jpg", desc: "" },
+  { id: "falooda-vanilla-falooda", name: "Vanilla Falooda", cat: "Falooda", price: 100, art: "cupcake", photo: "images/menu_item_064.jpg", desc: "" },
+  { id: "falooda-fancy", name: "Fancy", cat: "Falooda", price: 100, art: "cupcake", photo: "images/menu_item_065.jpg", desc: "" },
+  { id: "falooda-queen", name: "Queen", cat: "Falooda", price: 110, art: "cupcake", photo: "images/menu_item_066.jpg", desc: "" },
+  { id: "falooda-royal", name: "Royal", cat: "Falooda", price: 130, art: "cupcake", photo: "images/menu_item_067.jpg", desc: "" },
+  { id: "falooda-special-falooda", name: "Special Falooda", cat: "Falooda", price: 150, art: "cupcake", photo: "images/menu_item_068.jpg", desc: "" },
+  { id: "falooda-putt-ice-cream", name: "Putt Ice Cream", cat: "Falooda", price: 250, art: "cupcake", photo: "images/menu_item_069.jpg", desc: "" },
+
+  // Burger
+  { id: "chicken-burger", name: "Chicken Patty Burger", cat: "Burger", price: 89, art: "roll", photo: "images/menu_item_070.jpg", desc: "" },
+  { id: "burger-chicken-patty-burger-big", name: "Chicken Patty Burger Big", cat: "Burger", price: 119, art: "roll", photo: "images/menu_item_071.jpg", desc: "" },
+  { id: "burger-zinger-burger", name: "Zinger Burger", cat: "Burger", price: 99, art: "roll", photo: "images/menu_item_072.jpg", desc: "", fav: true },
+  { id: "burger-zinger-burger-big", name: "Zinger Burger Big", cat: "Burger", price: 129, art: "roll", photo: "images/menu_item_073.jpg", desc: "" },
+
   // Shawarma
-  { id: "shawarma",        name: "Chicken Shawarma",            cat: "Shawarma",      price: 100, art: "roll",   photo: "images/shawarma-wrap.jpg",        desc: "Grilled chicken, crunchy veg and garlic sauce in a toasted wrap.", fav: true },
-  { id: "cheese-shawarma", name: "Cheese Shawarma",             cat: "Shawarma",      price: 120, art: "roll",   photo: "images/shawarma.jpg",             desc: "Our classic shawarma with melted cheese and extra sauce." },
+  { id: "shawarma-mini-roll-shawarma", name: "Mini Roll Shawarma", cat: "Shawarma", price: 90, art: "roll", photo: "images/menu_item_074.jpg", desc: "" },
+  { id: "shawarma-shawarma-roll", name: "Shawarma Roll", cat: "Shawarma", price: 120, art: "roll", photo: "images/menu_item_075.jpg", desc: "", fav: true },
+  { id: "shawarma-shawarma-cheese", name: "Shawarma Cheese", cat: "Shawarma", price: 140, art: "roll", photo: "images/menu_item_076.jpg", desc: "" },
+  { id: "shawarma-shawarma-full-meat", name: "Shawarma Full Meat", cat: "Shawarma", price: 150, art: "roll", photo: "images/menu_item_077.jpg", desc: "" },
 
-  // Fried chicken
-  { id: "fried-chicken-6", name: "Fried Chicken (6 pcs)",       cat: "Fried Chicken", price: 180, art: "cutlet", photo: "images/fried-chicken.jpg",        desc: "Juicy chicken in a spiced, extra-crunchy coating.", fav: true },
-  { id: "fried-chicken-12", name: "Fried Chicken (12 pcs)",     cat: "Fried Chicken", price: 340, art: "cutlet", photo: "images/fried-chicken.jpg",        desc: "The sharing bucket: twelve pieces, fried to order." },
+  // Fried Chicken
+  { id: "fried-fried-chicken-full", name: "Fried Chicken Full", cat: "Fried Chicken", price: 579, art: "cutlet", photo: "images/menu_item_079.jpg", desc: "", fav: true },
+  { id: "fried-fried-half", name: "Fried Half", cat: "Fried Chicken", price: 279, art: "cutlet", photo: "images/menu_item_078.jpg", desc: "" },
+  { id: "fried-fried-quarter", name: "Fried Quarter", cat: "Fried Chicken", price: 149, art: "cutlet", photo: "images/menu_item_080.jpg", desc: "" },
 
-  // Rolls
-  { id: "chicken-roll",    name: "Chicken Fried Roll",          cat: "Rolls",         price: 90,  art: "roll",   photo: "images/chicken-roll.jpg",         desc: "Spiced chicken in a crisp golden crumb." },
-  { id: "egg-roll",        name: "Egg Fried Roll",              cat: "Rolls",         price: 60,  art: "roll",   photo: "images/egg-roll.jpg",             desc: "Boiled egg and onion masala, fried crisp." },
-  { id: "veg-roll",        name: "Veg Spring Roll",             cat: "Rolls",         price: 70,  art: "roll",   photo: "images/veg-roll.jpg",             desc: "Crunchy vegetables in a light wrapper." },
+  // Sandwich
+  { id: "sandwich-chicken-samoona", name: "Chicken Samoona", cat: "Sandwich", price: 50, art: "roll", photo: "images/menu_item_082.jpg", desc: "" },
+  { id: "sandwich-chicken-club", name: "Chicken Club", cat: "Sandwich", price: 120, art: "roll", photo: "images/menu_item_083.jpg", desc: "" },
+  { id: "sandwich-fried-roll", name: "Fried Roll", cat: "Sandwich", price: 110, art: "roll", photo: "images/menu_item_084.jpg", desc: "" },
+  { id: "sandwich-loaded-fries", name: "Loaded Fries", cat: "Sandwich", price: 190, art: "roll", photo: "images/menu_item_085.jpg", desc: "" },
+  { id: "sandwich-fried-momos", name: "Fried Momos", cat: "Sandwich", price: 139, art: "roll", photo: "images/menu_item_086.jpg", desc: "" },
 
-  // French fries
-  { id: "french-fries",    name: "French Fries",               cat: "French Fries",  price: 80,  art: "fries",  photo: "images/french-fries.jpg",         desc: "Golden and crisp outside, fluffy inside, served with ketchup." },
-  { id: "fries",           name: "Masala Fries",               cat: "French Fries",  price: 90,  art: "fries",  photo: "images/fries.jpg",                desc: "Hot fries tossed in house masala." },
-
-  // Burgers
-  { id: "burger",          name: "Smash Cheese Burger",         cat: "Burgers",       price: 140, art: "roll",   photo: "images/burger.jpg",               desc: "Juicy smashed patty, melted cheese and a toasted bun." },
-  { id: "chicken-burger",  name: "Crispy Chicken Burger",       cat: "Burgers",       price: 160, art: "roll",   photo: "images/chicken-burger.jpg",       desc: "Crunchy fried chicken, cheese, pickles and mayo on a sesame bun." },
-  { id: "chicken-sandwich", name: "Fried Chicken Sandwich",     cat: "Burgers",       price: 150, art: "roll",   photo: "images/chicken-sandwich.jpg",     desc: "Fried chicken with creamy herb slaw in a soft bun." },
-
-  // Loaded fries
-  { id: "cheese-loaded-fries", name: "Chicken Cheese Loaded Fries", cat: "Loaded Fries", price: 150, art: "fries", photo: "images/loaded-cheese-fries.jpg", desc: "Fries piled with crispy chicken bites and poured-over cheese sauce.", fav: true },
-  { id: "loaded-fries",    name: "Loaded Fries",               cat: "Loaded Fries",  price: 130, art: "fries",  photo: "images/loaded-fries.jpg",         desc: "Crispy fries topped with cheese sauce and meat bites." },
-
-  // Everything else on the old menu
-  { id: "cutlet",          name: "Chicken Cutlet",              cat: "Snacks",        price: 40,  art: "cutlet", photo: "images/cutlet.jpg",               desc: "Crumb-coated patty with a soft centre." },
-  { id: "samosa",          name: "Samosa (2 pcs)",              cat: "Snacks",        price: 35,  art: "samosa", photo: "images/samosa.jpg",               desc: "Potato and pea filling, flaky pastry." },
-  { id: "cupcake",         name: "Choco Cupcake",               cat: "Sweets",        price: 50,  art: "cupcake", photo: "images/cupcake.jpg",             desc: "Soft chocolate sponge with cream." },
-  { id: "coffee",          name: "Cappuccino",                  cat: "Drinks",        price: 70,  art: "coffee", photo: "images/coffee.jpg",               desc: "Strong coffee with velvety foam." },
-  { id: "lime",            name: "Fresh Lime Juice",            cat: "Drinks",        price: 40,  art: "juice",  photo: "images/lime.jpg",                 desc: "Sweet, salted or mixed." }
+  // Starters
+  { id: "starters-nugget-8-pcs", name: "Nugget 8 Pcs", cat: "Starters", price: 149, art: "cutlet", photo: "images/menu_item_087.jpg", desc: "" },
+  { id: "starters-crab-lollipop-5-pcs", name: "Crab Lollipop 5 Pcs", cat: "Starters", price: 149, art: "cutlet", photo: "images/menu_item_088.jpg", desc: "" },
+  { id: "starters-special-prawns-french-fries", name: "Special Prawns French Fries", cat: "Starters", price: 149, art: "cutlet", photo: "images/menu_item_089.jpg", desc: "" },
+  { id: "starters-popcorn-chicken", name: "Popcorn Chicken", cat: "Starters", price: 149, art: "cutlet", photo: "images/menu_item_090.jpg", desc: "" },
+  { id: "starters-french-fries", name: "French Fries", cat: "Starters", price: 90, art: "cutlet", photo: "images/menu_item_091.jpg", desc: "" }
 ];
