@@ -1,3 +1,12 @@
 {
-  "firestore": { "rules": "firestore.rules" }
+  "firestore": { "rules": "firestore.rules" },
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json", "**/.*", "**/node_modules/**",
+      "server.js", "package.json", "package-lock.json", "README-SETUP.md",
+      "firestore.rules", "images/*.jfif"
+    ],
+    "cleanUrls": true
+  }
 }
