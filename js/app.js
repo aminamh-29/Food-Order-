@@ -13,7 +13,10 @@ function renderMenu() {
   const cats = ["All", ...new Set(MENU.map(m => m.cat).filter(Boolean))];
   $("#tabs").innerHTML = cats.map(c =>
     `<button type="button" class="tab${c === category ? " active" : ""}" data-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>`).join("");
-  const shown = MENU.filter(m => category === "All" || m.cat === category);
+  // The home page shows a taste of the menu; the full list lives on menu.html.
+  const shown = category === "All"
+    ? cats.slice(1).map(c => MENU.find(m => m.cat === c)).slice(0, 12)
+    : MENU.filter(m => m.cat === category).slice(0, 12);
   $("#grid").innerHTML = shown.map(m => `
     <article class="card${m.available === false ? " off" : ""}">
       <h4>${escapeHtml(m.name)}</h4>

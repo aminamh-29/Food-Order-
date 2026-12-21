@@ -40,28 +40,28 @@ const DEFAULT_MENU = [
   { id: "chocolate-chocolate", name: "Chocolate", cat: "Chocolate & Ice Cream", price: 90, art: "cupcake", photo: "images/menu_item_031.jpg", desc: "" },
 
   // Soda Sweet & Salt
-  { id: "soda-lime", name: "Lime", cat: "Soda Sweet & Salt", price: 20, art: "juice", photo: "images/menu_item_032.jpg", desc: "" },
+  { id: "soda-lime", name: "Lime Soda", cat: "Soda Sweet & Salt", price: 20, art: "juice", photo: "images/menu_item_032.jpg", desc: "" },
   { id: "soda-sarbath-soda", name: "Sarbath Soda", cat: "Soda Sweet & Salt", price: 25, art: "juice", photo: "images/menu_item_033.jpg", desc: "" },
-  { id: "soda-chilli", name: "Chilli", cat: "Soda Sweet & Salt", price: 30, art: "juice", photo: "images/menu_item_034.jpg", desc: "" },
+  { id: "soda-chilli", name: "Chilli Soda", cat: "Soda Sweet & Salt", price: 30, art: "juice", photo: "images/menu_item_034.jpg", desc: "" },
   { id: "soda-pineapple-soda", name: "Pineapple Soda", cat: "Soda Sweet & Salt", price: 60, art: "juice", photo: "images/menu_item_035.jpg", desc: "" },
   { id: "soda-orange-soda", name: "Orange Soda", cat: "Soda Sweet & Salt", price: 60, art: "juice", photo: "images/menu_item_036.jpg", desc: "" },
   { id: "soda-grape-soda", name: "Grape Soda", cat: "Soda Sweet & Salt", price: 60, art: "juice", photo: "images/menu_item_037.jpg", desc: "" },
   { id: "soda-watermelon-soda", name: "Watermelon Soda", cat: "Soda Sweet & Salt", price: 60, art: "juice", photo: "images/menu_item_038.jpg", desc: "" },
-  { id: "soda-raw-mango", name: "Raw Mango", cat: "Soda Sweet & Salt", price: 60, art: "juice", photo: "images/menu_item_039.jpg", desc: "" },
+  { id: "soda-raw-mango", name: "Raw Mango Soda", cat: "Soda Sweet & Salt", price: 60, art: "juice", photo: "images/menu_item_039.jpg", desc: "" },
 
   // Avil Milk
-  { id: "avil-normal", name: "Normal", cat: "Avil Milk", price: 40, art: "cupcake", photo: "images/menu_item_040.jpg", desc: "" },
-  { id: "avil-special", name: "Special", cat: "Avil Milk", price: 50, art: "cupcake", photo: "images/menu_item_041.jpg", desc: "" },
-  { id: "avil-special-fruit", name: "Special Fruit", cat: "Avil Milk", price: 60, art: "cupcake", photo: "images/menu_item_042.jpg", desc: "" },
-  { id: "avil-fruit-and-nut", name: "Fruit & Nut", cat: "Avil Milk", price: 80, art: "cupcake", photo: "images/menu_item_043.jpg", desc: "" },
+  { id: "avil-normal", name: "Normal Avil Milk", cat: "Avil Milk", price: 40, art: "cupcake", photo: "images/menu_item_040.jpg", desc: "" },
+  { id: "avil-special", name: "Special Avil Milk", cat: "Avil Milk", price: 50, art: "cupcake", photo: "images/menu_item_041.jpg", desc: "" },
+  { id: "avil-special-fruit", name: "Special Fruit Avil Milk", cat: "Avil Milk", price: 60, art: "cupcake", photo: "images/menu_item_042.jpg", desc: "" },
+  { id: "avil-fruit-and-nut", name: "Fruit & Nut Avil Milk", cat: "Avil Milk", price: 80, art: "cupcake", photo: "images/menu_item_043.jpg", desc: "" },
 
   // Mojito
-  { id: "mojito-blue", name: "Blue", cat: "Mojito", price: 70, art: "juice", photo: "images/menu_item_044.jpg", desc: "" },
-  { id: "mojito-mint-and-lime", name: "Mint & Lime", cat: "Mojito", price: 70, art: "juice", photo: "images/menu_item_045.jpg", desc: "" },
-  { id: "mojito-green-apple", name: "Green Apple", cat: "Mojito", price: 70, art: "juice", photo: "images/menu_item_046.jpg", desc: "" },
+  { id: "mojito-blue", name: "Blue Mojito", cat: "Mojito", price: 70, art: "juice", photo: "images/menu_item_044.jpg", desc: "" },
+  { id: "mojito-mint-and-lime", name: "Mint & Lime Mojito", cat: "Mojito", price: 70, art: "juice", photo: "images/menu_item_045.jpg", desc: "" },
+  { id: "mojito-green-apple", name: "Green Apple Mojito", cat: "Mojito", price: 70, art: "juice", photo: "images/menu_item_046.jpg", desc: "" },
   { id: "mojito-watermelon-mojito", name: "Watermelon Mojito", cat: "Mojito", price: 70, art: "juice", photo: "images/menu_item_047.jpg", desc: "" },
   { id: "mojito-strawberry-mojito", name: "Strawberry Mojito", cat: "Mojito", price: 70, art: "juice", photo: "images/menu_item_048.jpg", desc: "" },
-  { id: "mojito-passion-fruit", name: "Passion Fruit", cat: "Mojito", price: 70, art: "juice", photo: "images/menu_item_049.jpg", desc: "" },
+  { id: "mojito-passion-fruit", name: "Passion Fruit Mojito", cat: "Mojito", price: 70, art: "juice", photo: "images/menu_item_049.jpg", desc: "" },
 
   // Milk Shake
   { id: "milk-chikku", name: "Chikku", cat: "Milk Shake", price: 70, art: "coffee", photo: "images/menu_item_138.jpg", desc: "" },
