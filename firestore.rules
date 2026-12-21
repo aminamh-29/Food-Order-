@@ -23,7 +23,8 @@ service cloud.firestore {
     //   - items: list (required, 1-59 entries of {id,name,price,qty})
     //   - subtotal, deliveryFee, total: number (required; total = subtotal + deliveryFee)
     //   - name: string (required, 2-60), phone: string (required, 10 digits, 6-9 first)
-    //   - address: string (required, 8-300), landmark: string (<= 100), note: string (<= 150)
+    //   - address: string (required, 8-300), landmark: string (<= 100), note: string (<= 250) - special delivery instructions
+    //   - mapsLink: string (optional, <= 300, https) - a Google Maps link pasted by the customer
     //   - pincode: string (required, 6 digits)
     //   - lat, lng: number or null - GPS location from the browser
     //   - mapsUrl: string (required, Google Maps https link)
@@ -85,7 +86,7 @@ service cloud.firestore {
                                  'payment', 'paymentStatus', 'status', 'uid', 'createdAt'])
         && data.keys().hasOnly(['id', 'items', 'subtotal', 'deliveryFee', 'total', 'name', 'phone',
                                 'address', 'landmark', 'pincode', 'note', 'lat', 'lng', 'mapsUrl',
-                                'payment', 'paymentStatus', 'status', 'uid', 'createdAt'])
+                                'payment', 'paymentStatus', 'status', 'uid', 'createdAt', 'mapsLink'])
         && data.id == docId
         && data.items is list && data.items.size() > 0 && data.items.size() < 60
         && data.items[0] is map
@@ -97,7 +98,8 @@ service cloud.firestore {
         && isStr(data.address, 8, 300)
         && isStr(data.landmark, 0, 100)
         && data.pincode is string && data.pincode.matches('^[1-9][0-9]{5}$')
-        && isStr(data.note, 0, 150)
+        && isStr(data.note, 0, 250)
+        && (!('mapsLink' in data) || (isStr(data.mapsLink, 0, 300) && (data.mapsLink == '' || data.mapsLink.matches('^https://.*'))))
         && (data.lat == null || (data.lat is number && data.lat >= -90 && data.lat <= 90))
         && (data.lng == null || (data.lng is number && data.lng >= -180 && data.lng <= 180))
         && data.mapsUrl is string && data.mapsUrl.size() < 600

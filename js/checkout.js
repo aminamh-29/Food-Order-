@@ -15,9 +15,19 @@ const setStep = n => {
   $("#stepDetails").className = n === 1 ? "on" : "done";
   $("#stepPay").className = n === 2 ? "on" : n > 2 ? "done" : "";
 };
-const newId = () => "FRC" + Date.now().toString(36).slice(-4).toUpperCase() + Math.random().toString(36).slice(2, 5).toUpperCase();
+// Unique Order ID: current time (base 36) plus random characters, e.g. FRCLX3K9Q2M7P4.
+const newId = () => {
+  const r = crypto.getRandomValues(new Uint32Array(1))[0].toString(36).toUpperCase().padStart(6, "0").slice(-5);
+  return "FRC" + Date.now().toString(36).toUpperCase() + r;
+};
 
 // ---------- validation ----------
+const isMapsLink = v => {
+  try {
+    const u = new URL(v);
+    return u.protocol === "https:" && (/^(www\.|maps\.)?google\.(com|co\.in)$/i.test(u.hostname) && /\/maps|^\/?$/i.test(u.pathname) || /^(maps\.app\.goo\.gl|goo\.gl)$/i.test(u.hostname));
+  } catch { return false; }
+};
 const cleanPhone = v => {
   let d = String(v).replace(/\D/g, "");
   if (d.length === 12 && d.startsWith("91")) d = d.slice(2);
@@ -28,7 +38,8 @@ const RULES = {
   name:    v => v.trim().length >= 2 || "Please enter your name.",
   phone:   v => /^[6-9]\d{9}$/.test(cleanPhone(v)) || "Enter a valid 10-digit mobile number.",
   address: v => v.trim().length >= 8 || "Please enter your full address.",
-  pincode: v => /^[1-9]\d{5}$/.test(v.trim()) || "Enter a valid 6-digit pincode."
+  pincode: v => /^[1-9]\d{5}$/.test(v.trim()) || "Enter a valid 6-digit pincode.",
+  mapsLink: v => !v.trim() || isMapsLink(v.trim()) || "Paste a Google Maps link, or leave this empty."
 };
 function validate() {
   let first = null;
@@ -79,7 +90,8 @@ $("#detailsForm").addEventListener("submit", e => {
   details = {
     name: $("#name").value.trim(), phone: cleanPhone($("#phone").value),
     address: $("#address").value.trim(), landmark: $("#landmark").value.trim(),
-    pincode: $("#pincode").value.trim(), note: $("#note").value.trim()
+    pincode: $("#pincode").value.trim(), note: $("#note").value.trim(),
+    mapsLink: $("#mapsLink").value.trim()
   };
   localStorage.setItem(ME, JSON.stringify(details));
   preparePayment();
@@ -132,6 +144,7 @@ $("#place").addEventListener("click", async () => {
     paymentStatus: upi ? "pending" : "cod",
     status: "new"
   };
+  if (!order.mapsLink) delete order.mapsLink;   // only sent when the customer pasted a link
   btn.disabled = true; btn.textContent = "Saving your order…"; $("#orderErr").textContent = "";
   try {
     await withTimeout(Store.saveOrder(order), 20000);
@@ -164,7 +177,8 @@ function whatsappText(o) {
     o.landmark ? `Landmark: ${o.landmark}` : null,
     `Pincode: ${o.pincode}`,
     `Map: ${o.mapsUrl}`,
-    o.note ? `Note: ${o.note}` : null
+    o.mapsLink ? `Customer's map link: ${o.mapsLink}` : null,
+    o.note ? `Delivery instructions: ${o.note}` : null
   ].filter(x => x !== null).join("\n");
 }
 
@@ -211,7 +225,7 @@ function reveal() { $("#loading").hidden = true; $("#main").hidden = false; }
 
   try {
     const me = JSON.parse(localStorage.getItem(ME)) || {};
-    for (const k of ["name", "phone", "address", "landmark", "pincode"]) if (me[k]) $("#" + k).value = me[k];
+    for (const k of ["name", "phone", "address", "landmark", "pincode", "mapsLink"]) if (me[k]) $("#" + k).value = me[k];
   } catch {}
 
   if (!upiOk) {

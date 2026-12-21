@@ -14,21 +14,36 @@ function control(m) {
     : `<button type="button" class="btn small" data-add="${escapeHtml(m.id)}">Add to Cart</button>`;
 }
 
+const PREVIEW = 3;
+const only = new URLSearchParams(location.search).get("cat");
+
 function render() {
   const q = query.trim().toLowerCase();
-  const shown = MENU.filter(m => !q || `${m.name} ${m.desc || ""} ${m.cat || ""}`.toLowerCase().includes(q));
-  const cats = [...new Set(shown.map(m => m.cat || "Other"))];
-  $("#catJump").innerHTML = cats.map(c => `<a href="#${slug(c)}">${escapeHtml(c)}</a>`).join("");
-  $("#menuList").innerHTML = cats.map(c => `
-    <section class="menu-cat" id="${slug(c)}">
-      <h2><small>Our</small>${escapeHtml(c)}</h2>
-      ${shown.filter(m => (m.cat || "Other") === c).map((m, i) => `
+  const matches = MENU.filter(m => !q || `${m.name} ${m.desc || ""} ${m.cat || ""}`.toLowerCase().includes(q));
+  const allCats = [...new Set(MENU.map(m => m.cat || "Other"))];
+  // One category on its own page (menu.html?cat=...), unless the visitor is searching.
+  const single = !q && only && allCats.includes(only) ? only : null;
+  const cats = single ? [single] : [...new Set(matches.map(m => m.cat || "Other"))];
+  const catUrl = c => `menu.html?cat=${encodeURIComponent(c)}`;
+  $("#catJump").innerHTML = single
+    ? `<a href="menu.html">All categories</a>` + allCats.map(c => `<a href="${catUrl(c)}"${c === single ? ' class="on"' : ''}>${escapeHtml(c)}</a>`).join("")
+    : cats.map(c => `<a href="#${slug(c)}">${escapeHtml(c)}</a>`).join("");
+  const card = (m, i) => `
         <article class="menu-item${i % 2 ? " flip" : ""}${m.available === false ? " off" : ""}">
           <div class="pic">${picture(m)}</div>
           <div class="info"><h4>${escapeHtml(m.name)}</h4>${m.fav ? `<span class="tag">Signature</span>` : ""}<p>${escapeHtml(m.desc || "")}</p>
             <div class="buy"><b>${money(m.price)}</b>${control(m)}</div></div>
-        </article>`).join("")}
-    </section>`).join("") || `<p class="empty">No dishes match “${escapeHtml(query)}”.</p>`;
+        </article>`;
+  $("#menuList").innerHTML = cats.map(c => {
+    const items = matches.filter(m => (m.cat || "Other") === c);
+    const preview = !single && !q && items.length > PREVIEW;
+    return `
+    <section class="menu-cat" id="${slug(c)}">
+      <h2><small>Our</small>${escapeHtml(c)}</h2>
+      ${(preview ? items.slice(0, PREVIEW) : items).map(card).join("")}
+      ${preview ? `<p class="view-all"><a class="btn" href="${catUrl(c)}">View all ${items.length} in ${escapeHtml(c)} &rarr;</a></p>` : ""}
+    </section>`;
+  }).join("") || `<p class="empty">No dishes match “${escapeHtml(query)}”.</p>`;
   $("#viewCart").hidden = Cart.count() === 0;
 }
 

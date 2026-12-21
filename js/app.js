@@ -16,7 +16,11 @@ function renderMenu() {
   // The home page shows a taste of the menu; the full list lives on menu.html.
   const shown = category === "All"
     ? cats.slice(1).map(c => MENU.find(m => m.cat === c)).slice(0, 12)
-    : MENU.filter(m => m.cat === category).slice(0, 12);
+    : MENU.filter(m => m.cat === category).slice(0, 3);
+  const total = MENU.filter(m => m.cat === category).length;
+  const more = $("#moreLink");
+  if (category === "All" || total <= 3) { more.textContent = "View full menu"; more.href = "menu.html"; }
+  else { more.textContent = `View all ${total} in ${category} →`; more.href = `menu.html?cat=${encodeURIComponent(category)}`; }
   $("#grid").innerHTML = shown.map(m => `
     <article class="card${m.available === false ? " off" : ""}">
       <h4>${escapeHtml(m.name)}</h4>

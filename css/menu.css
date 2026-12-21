@@ -34,3 +34,5 @@
   .menu-cat > h2 { text-align: left; }
 }
 .nav a.current { color: var(--gold); }
+.menu-cat .view-all { grid-column: 1 / -1; margin: 6px 0 0; }
+.cat-jump a.on { color: var(--ink); border-bottom-color: var(--ink); }

@@ -44,6 +44,11 @@
         <p class="hint" id="geoStatus" role="status"></p>
       </div>
 
+      <label>Google Maps location link <small>(optional)</small>
+        <input name="mapsLink" id="mapsLink" type="url" inputmode="url" maxlength="300" autocomplete="off" placeholder="Paste a link from Google Maps (Share, then Copy link)">
+        <span class="err" data-for="mapsLink"></span>
+      </label>
+
       <label>Full address
         <textarea name="address" id="address" rows="3" required autocomplete="street-address" maxlength="300" placeholder="House / flat no., street, area"></textarea>
         <span class="err" data-for="address"></span>
@@ -58,8 +63,8 @@
         <span class="err" data-for="pincode"></span>
       </label>
 
-      <label>Note for the kitchen <small>(optional)</small>
-        <input name="note" id="note" maxlength="150" placeholder="Less spicy, extra chutney...">
+      <label>Special delivery instructions <small>(optional)</small>
+        <textarea name="note" id="note" rows="2" maxlength="250" placeholder="Ring the bell twice, leave at the gate, less spicy, extra chutney..."></textarea>
       </label>
 
       <button class="btn full primary" type="submit">Continue to payment</button>

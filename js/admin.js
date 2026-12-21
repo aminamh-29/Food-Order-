@@ -83,7 +83,8 @@ function orderCard(o) {
     <p><b>${escapeHtml(o.name)}</b> · <a href="tel:+91${escapeHtml(o.phone)}">${escapeHtml(o.phone)}</a> · <a href="${wa}" target="_blank" rel="noopener">WhatsApp customer</a></p>
     <p>${escapeHtml(o.address)}${o.landmark ? `, Landmark: ${escapeHtml(o.landmark)}` : ""} – ${escapeHtml(o.pincode)}
       · <a href="${escapeHtml(/^https:\/\/www\.google\.com\/maps/.test(o.mapsUrl) ? o.mapsUrl : "#")}" target="_blank" rel="noopener">${o.lat != null ? "Open GPS location" : "Find on map"}</a></p>
-    ${o.note ? `<p class="hint">Note: ${escapeHtml(o.note)}</p>` : ""}
+    ${/^https:\/\//.test(o.mapsLink || "") ? `<p class="hint">Customer's map link: <a href="${escapeHtml(o.mapsLink)}" target="_blank" rel="noopener">Open in Google Maps</a></p>` : ""}
+    ${o.note ? `<p class="hint">Delivery instructions: ${escapeHtml(o.note)}</p>` : ""}
     <div class="order-actions">
       ${canConfirm ? `<button type="button" class="btn small gold" data-pay="${escapeHtml(o.id)}">${o.payment === "upi" ? "Confirm payment received" : "Mark cash received"}</button>` : ""}
       <select data-status="${escapeHtml(o.id)}" aria-label="Order status">
