@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noccio | Peanut butter pasta</title>
+<meta name="description" content="Noccio: peanut butter pasta, bronze-cut, ready nine minutes after you got hungry.">
+<meta name="theme-color" content="#9B1013">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Serif+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<script>
+/* The scrubbed film needs WebCodecs + OffscreenCanvas and no reduced-motion preference. */
+(function () {
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduce && "VideoDecoder" in window && "OffscreenCanvas" in window) document.documentElement.classList.add("scrub");
+})();
+</script>
+<style>
+:root{
+  --red:#9B1013; --butter:#FDE9AE; --deep:#5E070B; --peanut:#C67A2B;
+  --pad:clamp(20px,4vw,64px);
+  --a:"Anton",Impact,"Arial Narrow",sans-serif;
+  --s:"Noto Serif Display",Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--red);-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{font-family:var(--s);font-style:italic;font-weight:500;font-size:20px;line-height:1.35;background:var(--red);color:var(--butter);overflow-x:clip}
+img,video,canvas{display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.a,h1,h2,h3{font-family:var(--a);font-weight:400;font-style:normal;text-transform:uppercase;letter-spacing:-.005em;line-height:1.04}
+.lab,.btn,.nav a,.nav button,.tags li,.foot a,.qty,.close{font-family:var(--a);font-weight:400;text-transform:uppercase;font-size:17px;letter-spacing:.025em;font-style:normal}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:var(--pad);top:-80px;z-index:30;background:var(--butter);color:var(--red);padding:12px 20px;border-radius:99px;font-family:var(--a);text-transform:uppercase;font-style:normal;text-decoration:none}
+.skip:focus{top:12px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border:0;border-radius:99px;background:var(--butter);color:var(--red);cursor:pointer;text-decoration:none;transition:background .2s}
+.btn:hover{background:#fff6d8}
+.btn.red{background:var(--red);color:var(--butter)}
+.btn.red:hover{background:var(--deep)}
+
+/* ---------- film ---------- */
+.track{position:relative}
+.stage{position:relative;background:var(--red);color:var(--butter)}
+.scrub .track{height:520vh}
+.scrub .stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.scrub.tall .track{height:460vh}
+.stage canvas{display:none;position:absolute;inset:0;width:100%;height:100%}
+.scrub .stage canvas{display:block}
+
+.nav{position:absolute;z-index:6;top:0;left:0;right:0;display:flex;align-items:center;gap:clamp(20px,3.4vw,52px);padding:20px var(--pad);color:var(--butter);transition:color .15s}
+.nav.on-butter{color:var(--red)}
+.nav .word{font-size:clamp(34px,3.4vw,52px);letter-spacing:-.005em;text-decoration:none;line-height:1}
+.nav a,.nav button{color:inherit;background:none;border:0;cursor:pointer;text-decoration:none;text-underline-offset:5px;text-decoration-thickness:2px}
+.nav a:not(.word):hover,.nav button:hover{text-decoration:underline}
+.nav .bagbtn{margin-left:auto}
+
+.beat{color:var(--butter)}
+.beat h1{font-size:min(11.4vw,22vh)}
+.beat h2{font-size:min(8.6vw,16.5vh)}
+.beat p{font-size:clamp(18px,1.6vw,26px);line-height:1.28;max-width:15em;margin-top:22px}
+.b2{color:var(--red)}
+.b2 p{max-width:12.5em}
+.beat .btn{margin-top:26px}
+
+/* stacked fallback: three panels, each with its own still */
+.still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right;z-index:-1}
+html:not(.scrub) .beat{position:relative;isolation:isolate;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:120px var(--pad) 80px;overflow:hidden}
+html:not(.scrub) .b1{background:var(--red)} html:not(.scrub) .b2{background:var(--butter)} html:not(.scrub) .b3{background:var(--red)}
+html:not(.scrub) .tags{display:none}
+.scrub .still{display:none}
+.scrub .beat{position:absolute;left:var(--pad);top:0;visibility:hidden;will-change:transform}
+
+.tags{display:none;position:absolute;inset:0;list-style:none;pointer-events:none;color:var(--red)}
+.scrub .tags{display:block}
+.tags li{position:absolute;left:0;top:0;display:flex;align-items:center;gap:10px;font-size:clamp(15px,1.2vw,20px);line-height:1.04;will-change:transform}
+.tags i{display:block;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.tags span{opacity:0;transition:opacity .3s .2s}
+.tags li.in i{transform:scaleX(1)}
+.tags li.in span{opacity:1}
+
+/* tall screens */
+.scrub.tall .nav{padding-block:10px}
+.scrub.tall .tags{display:none}
+.scrub.tall .beat{left:var(--pad);right:var(--pad);top:66px;bottom:58%;display:flex;flex-direction:column;justify-content:center;visibility:visible;transform:none;will-change:clip-path}
+.scrub.tall .beat h1{font-size:min(21vw,10.4svh)}
+.scrub.tall .beat h2{font-size:min(18vw,7.8svh)}
+.scrub.tall .b2 .br2{display:none}
+.scrub.tall .beat .btn{align-self:flex-start}
+@media (max-height:520px) and (orientation:landscape){
+  .beat h1{font-size:min(9vw,19vh)} .beat h2{font-size:min(8vw,15.5vh)}
+  .beat p{font-size:17px;margin-top:12px} .scrub .tags{display:none}
+}
+
+/* ---------- shop ---------- */
+.shop{background:var(--butter);color:var(--red);padding:clamp(72px,10vw,150px) var(--pad) clamp(72px,8vw,120px)}
+.shop h2,.end h2{font-size:clamp(50px,9vw,150px)}
+.boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,5vw,88px);margin-top:-2.4vw}
+.card{display:flex;flex-direction:column;position:relative}
+.clip{position:relative;aspect-ratio:1/1.97;cursor:pointer}
+.clip video{position:absolute;left:0;top:0;width:126%;height:auto;aspect-ratio:640/1000;transform:translateX(calc(var(--shift) * -1));mix-blend-mode:darken;pointer-events:none;background:transparent}
+.card .row{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--red);padding-bottom:10px;font-family:var(--a);text-transform:uppercase;font-style:normal;font-size:24px}
+.card .row h3{font-size:24px}
+.card p{margin:14px 0 22px;max-width:20em;flex:1}
+.card .btn{align-self:flex-start}
+
+/* ---------- cook ---------- */
+.cook{background:var(--red);color:var(--butter);padding:clamp(72px,10vw,150px) var(--pad);display:grid;grid-template-columns:5fr 7fr;gap:clamp(40px,6vw,110px)}
+.cook h2{font-size:clamp(52px,7.4vw,124px);position:sticky;top:48px;align-self:start}
+.steps{list-style:none}
+.steps li{display:grid;grid-template-columns:clamp(110px,14vw,220px) 1fr;align-items:baseline;gap:20px;padding:26px 0;border-top:2px solid var(--butter)}
+.steps li:last-child{border-bottom:2px solid var(--butter)}
+.steps .t{font-family:var(--a);font-style:normal;font-size:clamp(42px,5vw,80px);line-height:1}
+.steps h3{font-size:24px;margin-bottom:6px}
+.steps p{font-size:21px;max-width:24em}
+
+/* ---------- end ---------- */
+.end{background:var(--butter);color:var(--red);padding:clamp(72px,10vw,150px) var(--pad) 40px}
+.end p{max-width:32em;margin:26px 0 30px}
+.foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px 40px;margin-top:clamp(60px,8vw,120px);padding-top:24px;border-top:2px solid var(--red)}
+.foot .word{font-family:var(--a);font-style:normal;font-size:34px;text-transform:uppercase}
+.foot nav{display:flex;gap:clamp(20px,3vw,44px);flex-wrap:wrap}
+.foot a{text-decoration:none;text-underline-offset:5px;text-decoration-thickness:2px}
+.foot a:hover{text-decoration:underline}
+
+/* ---------- bag ---------- */
+dialog#bag{border:0;margin:0 0 0 auto;height:100%;max-height:100%;width:min(440px,100vw);max-width:100vw;background:var(--butter);color:var(--red);padding:28px;font-style:italic}
+dialog#bag[open]{animation:slide .28s cubic-bezier(.2,.7,.2,1)}
+dialog#bag::backdrop{background:#3d0306b3}
+@keyframes slide{from{transform:translateX(100%)}to{transform:none}}
+.bag-top{display:flex;justify-content:space-between;align-items:baseline;gap:20px}
+.bag-top h2{font-size:54px}
+.close{background:none;border:0;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.bag-empty{margin-top:28px}
+.bag-rows{list-style:none;margin-top:24px}
+.bag-rows li{display:grid;grid-template-columns:48px 1fr auto;gap:16px;align-items:center;padding:14px 0;border-top:2px solid var(--red)}
+.bag-rows img{width:48px;height:68px;object-fit:contain}
+.bag-rows .nm{font-family:var(--a);font-style:normal;text-transform:uppercase;font-size:24px}
+.qty{display:flex;align-items:center;gap:12px}
+.qty button{width:44px;height:44px;border-radius:50%;border:2px solid var(--red);background:none;color:inherit;font-family:var(--a);font-size:22px;line-height:1;cursor:pointer}
+.qty button:hover{background:var(--red);color:var(--butter)}
+.total{display:flex;justify-content:space-between;border-top:2px solid var(--red);padding-top:16px;font-family:var(--a);font-style:normal;text-transform:uppercase;font-size:24px}
+.note{margin-top:14px}
+
+@media (max-width:820px){
+  .boxes{grid-template-columns:1fr;gap:36px;margin-top:20px}
+  .card{max-width:420px}
+  .cook{grid-template-columns:1fr}
+  .cook h2{position:static}
+  .steps li{grid-template-columns:96px 1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#shop">Skip to the pasta</a>
+
+<header class="track" id="top">
+  <div class="stage">
+    <canvas id="film" role="img" aria-label="A stream of peanut butter sauce pours from a tilted glass jar through a floating spiral of spaghetti, peanuts, a chilli, garlic and salt, and lands on a white bowl of pasta."></canvas>
+
+    <div class="nav" id="nav">
+      <a class="word a" href="#top">Noccio</a>
+      <a href="#shop">Pasta</a>
+      <a href="#cook">Cook</a>
+      <button class="bagbtn" id="bagbtn" type="button" aria-haspopup="dialog">Bag (<span id="bagn">0</span>)</button>
+    </div>
+
+    <section class="beat b1" id="b1">
+      <img class="still" alt="" src="" data-scene="1">
+      <h1>Follow<br>the drip.</h1>
+      <p>Peanut butter pasta. It starts with a jar and a little patience.</p>
+    </section>
+
+    <section class="beat b2" id="b2">
+      <img class="still" alt="" src="" data-scene="2">
+      <h2>It picks<br>things <br class="br2">up.</h2>
+      <p>Roasted peanuts, Calabrian chilli, garlic and sea salt.</p>
+    </section>
+
+    <ul class="tags" id="tags" aria-hidden="true">
+      <li data-x=".785" data-y=".165" data-l=".105"><i></i><span>Roasted<br>peanuts</span></li>
+      <li data-x=".838" data-y=".385" data-l=".052"><i></i><span>Calabrian<br>chilli</span></li>
+      <li data-x=".822" data-y=".81" data-l=".068"><i></i><span>Sea salt</span></li>
+    </ul>
+
+    <section class="beat b3" id="b3">
+      <img class="still" alt="" src="" data-scene="3">
+      <h2>Then<br>it lands.</h2>
+      <p>On bronze-cut pasta, nine minutes after you got hungry.</p>
+      <a class="btn" href="#shop">Shop the pasta</a>
+    </section>
+  </div>
+</header>
+
+<main>
+  <section class="shop" id="shop">
+    <h2>Three shapes,<br>one sauce.</h2>
+    <div class="boxes">
+      <article class="card" data-id="spaghetti" data-name="Spaghetti" style="--shift:18.3%">
+        <div class="clip"><video muted playsinline preload="none" data-src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/b7964d5c-8321-4f4d-b439-3f36d1a3a441.mp4" data-poster="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261219_094431_393f1149-78e8-49ab-b711-9df801ba0f3d.png" aria-hidden="true"></video></div>
+        <div class="row"><h3>Spaghetti</h3><span>$9</span></div>
+        <p>The one to twirl. Takes a thin, even coat.</p>
+        <button class="btn red add" type="button">Add to bag</button>
+      </article>
+      <article class="card" data-id="rigatoni" data-name="Rigatoni" style="--shift:13.4%">
+        <div class="clip"><video muted playsinline preload="none" data-src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/8473a97f-f435-44a4-b391-1ea3ca80027b.mp4" data-poster="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261219_094425_9e80cfc8-33b5-40a8-aad9-c713428ea7d4.png" aria-hidden="true"></video></div>
+        <div class="row"><h3>Rigatoni</h3><span>$9</span></div>
+        <p>Ridged outside, hollow inside. Carries the most sauce.</p>
+        <button class="btn red add" type="button">Add to bag</button>
+      </article>
+      <article class="card" data-id="fusilli" data-name="Fusilli" style="--shift:11.9%">
+        <div class="clip"><video muted playsinline preload="none" data-src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/80d3d778-181d-47ea-ae73-447321c03700.mp4" data-poster="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261219_094427_bf077ca7-221f-4dd8-9833-9e1deb4f7ac0.png" aria-hidden="true"></video></div>
+        <div class="row"><h3>Fusilli</h3><span>$9</span></div>
+        <p>Catches crushed peanuts in every turn.</p>
+        <button class="btn red add" type="button">Add to bag</button>
+      </article>
+    </div>
+  </section>
+
+  <section class="cook" id="cook">
+    <h2>Dinner in nine minutes.</h2>
+    <ol class="steps">
+      <li><span class="t">0:00</span><div><h3>Pasta in</h3><p>Big pot, salted water, already boiling.</p></div></li>
+      <li><span class="t">8:00</span><div><h3>Save a ladle</h3><p>Scoop out some pasta water before you drain. It loosens the sauce.</p></div></li>
+      <li><span class="t">8:30</span><div><h3>Stir it through</h3><p>Pasta, sauce and a splash of that water, off the heat, until it shines.</p></div></li>
+      <li><span class="t">9:00</span><div><h3>Crush and eat</h3><p>Peanuts on top. Forks out.</p></div></li>
+    </ol>
+  </section>
+</main>
+
+<footer class="end">
+  <h2>Contains peanuts.<br>Obviously.</h2>
+  <p>Also contains wheat. If either one is a problem for you or someone at your table, this isn't your pasta.</p>
+  <a class="btn red" href="#shop">Pick a box</a>
+  <div class="foot">
+    <span class="word">Noccio</span>
+    <nav aria-label="Footer"><a href="#shop">Pasta</a><a href="#cook">Cook</a><a href="#top">Back to the jar</a></nav>
+  </div>
+</footer>
+
+<dialog id="bag" aria-labelledby="bagtitle">
+  <div class="bag-top"><h2 id="bagtitle">Your bag</h2><button class="close" type="button" id="bagclose">Close</button></div>
+  <div id="bagbody"></div>
+</dialog>
+<div class="sr" id="live" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var root = document.documentElement;
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var scrub = root.classList.contains("scrub");
+
+  /* ---------- assets ---------- */
+  var proxy = function (u, w) { return "https://images.higgs.ai/?default=1&output=webp&url=" + encodeURIComponent(u) + "&w=" + w + "&q=85"; };
+  var CDN = "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/";
+  var SCENES = [
+    CDN + "hf_20261219_091847_dab2d687-6e8e-4ed5-b92b-5e5ebd219567.png",
+    CDN + "hf_20261219_091850_ebd2b979-19da-4e77-9170-52d67ee7d696.png",
+    CDN + "hf_20261219_091848_59932bdd-b3f6-478c-816e-0ace4d17340d.png"
+  ];
+  var CLIP = "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261219_092544_4e2e4cd2-4881-422d-baca-4092fef88295.mp4";
+  $$(".still").forEach(function (im) { im.src = proxy(SCENES[+im.dataset.scene - 1], 1600); });
+  $$(".card video").forEach(function (v) { v.poster = proxy(v.dataset.poster, 640); });
+
+  /* ---------- measured tables (one value per frame) ---------- */
+  var S = [0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.001,0.002,0.003,0.005,0.008,0.011,0.015,0.019,0.024,0.03,0.036,0.042,0.049,0.057,0.067,0.077,0.087,0.099,0.11,0.122,0.135,0.146,0.158,0.171,0.184,0.197,0.211,0.225,0.24,0.255,0.269,0.284,0.298,0.313,0.327,0.34,0.354,0.368,0.384,0.402,0.419,0.438,0.457,0.478,0.499,0.518,0.538,0.559,0.58,0.602,0.625,0.649,0.674,0.699,0.726,0.753,0.781,0.809,0.838,0.867,0.896,0.925,0.958,0.99,1.022,1.054,1.084,1.114,1.142,1.165,1.187,1.208,1.228,1.246,1.264,1.281,1.297,1.312,1.326,1.34,1.353,1.366,1.378,1.39,1.402,1.414,1.427,1.441,1.454,1.467,1.479,1.492,1.505,1.516,1.526,1.537,1.548,1.559,1.57,1.582,1.593,1.605,1.616,1.628,1.64,1.653,1.665,1.678,1.69,1.704,1.719,1.735,1.752,1.769,1.787,1.806,1.826,1.844,1.863,1.883,1.904,1.926,1.948,1.972,1.996,2.02,2.045,2.07,2.095,2.12,2.145,2.171,2.197,2.222,2.252,2.281,2.31,2.339,2.367,2.395,2.422,2.444,2.465,2.485,2.504,2.522,2.538,2.553,2.567,2.581,2.593,2.605,2.616,2.626,2.635,2.644,2.653,2.661,2.668,2.676,2.682,2.688,2.693,2.698,2.702,2.705,2.708,2.71,2.712,2.714,2.715,2.716,2.717,2.718,2.718,2.718,2.718,2.718,2.718,2.718,2.718,2.718,2.718,2.718,2.718,2.718];
+  var E1 = [1.341,1.341,1.341,1.341,1.341,1.341,1.341,1.34,1.339,1.338,1.335,1.333,1.329,1.326,1.321,1.317,1.311,1.305,1.299,1.291,1.284,1.274,1.264,1.253,1.242,1.231,1.218,1.206,1.194,1.182,1.17,1.157,1.144,1.13,1.115,1.101,1.086,1.071,1.056,1.042,1.028,1.014,1.0,0.987,0.973,0.959,0.946,0.931,0.898,0.879,0.862,0.843,0.824,0.803,0.783,0.762,0.74,0.717,0.694,0.669,0.643,0.616,0.589,0.561,0.532,0.502,0.474,0.446,0.416,0.386,0.358,0.33,0.272,0.244,0.221,0.197,0.173,0.15,0.131,0.111,0.093,0.073,0.058,0.042,0.028,0.012,-0.001,-0.015,-0.027,-0.04,-0.052,-0.064,-0.076,-0.089,-0.102,-0.115,-0.128,-0.141,-0.154,-0.166,-0.177,-0.188,-0.199,-0.21,-0.221,-0.232,-0.243,-0.255,-0.266,-0.278,-0.29,-0.302,-0.314,-0.327,-0.339,-0.352,-0.365,-0.381,-0.397,-0.413,-0.431,-0.449,-0.468,-0.488,-0.506,-0.525,-0.545,-0.566,-0.588,-0.61,-0.633,-0.657,-0.682,-0.706,-0.731,-0.756,-0.782,-0.807,-0.833,-0.858,-0.884,-0.913,-0.943,-0.972,-1.001,-1.029,-1.057,-1.084,-1.106,-1.127,-1.147,-1.166,-1.183,-1.2,-1.215,-1.229,-1.242,-1.255,-1.266,-1.277,-1.287,-1.297,-1.306,-1.314,-1.322,-1.33,-1.337,-1.344,-1.35,-1.355,-1.359,-1.363,-1.367,-1.369,-1.372,-1.374,-1.376,-1.377,-1.378,-1.379,-1.379,-1.379,-1.379,-1.379,-1.379,-1.379,-1.379,-1.379,-1.379,-1.379,-1.379,-1.379,-1.379];
+  var E2 = [2.709,2.709,2.709,2.709,2.709,2.709,2.709,2.709,2.708,2.706,2.704,2.701,2.698,2.694,2.69,2.685,2.68,2.674,2.667,2.66,2.652,2.643,2.633,2.622,2.611,2.599,2.587,2.575,2.563,2.551,2.538,2.526,2.512,2.498,2.484,2.469,2.454,2.44,2.425,2.411,2.397,2.383,2.369,2.355,2.341,2.325,2.308,2.29,2.271,2.252,2.232,2.211,2.191,2.171,2.151,2.129,2.107,2.084,2.06,2.035,2.01,1.984,1.956,1.928,1.9,1.872,1.842,1.813,1.785,1.752,1.719,1.687,1.655,1.625,1.595,1.567,1.544,1.522,1.501,1.482,1.463,1.445,1.428,1.412,1.397,1.383,1.369,1.356,1.343,1.331,1.319,1.307,1.295,1.282,1.269,1.255,1.242,1.23,1.217,1.205,1.194,1.183,1.172,1.161,1.15,1.139,1.128,1.116,1.105,1.093,1.081,1.069,1.056,1.044,1.032,1.019,1.006,0.99,0.977,0.962,0.931,0.914,0.9,0.882,0.863,0.843,0.824,0.804,0.782,0.758,0.736,0.711,0.687,0.66,0.638,0.612,0.586,0.56,0.536,0.51,0.483,0.457,0.432,0.407,0.354,0.329,0.306,0.282,0.26,0.238,0.218,0.2,0.182,0.166,0.15,0.137,0.123,0.111,0.1,0.089,0.079,0.069,0.06,0.052,0.044,0.037,0.03,0.024,0.014,0.01,0.007,0.003,0.0,-0.002,-0.005,-0.007,-0.009,-0.01,-0.011,-0.012,-0.012,-0.012,-0.012,-0.012,-0.012,-0.012,-0.012,-0.012,-0.012,-0.012,-0.012,-0.012];
+  var LAST = 192;
+  while (E2.length <= LAST) E2.push(E2[E2.length - 1]); /* the supplied E2 table is one entry short */
+  var lerpAt = function (arr, f) {
+    f = Math.max(0, Math.min(LAST, f));
+    var i = Math.floor(f), t = f - i, a = arr[i], b = arr[Math.min(LAST, i + 1)];
+    return a + (b - a) * t;
+  };
+  var clamp = function (v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; };
+
+  /* ---------- state ---------- */
+  var canvas = $("#film"), ctx = canvas.getContext("2d"), nav = $("#nav");
+  var beats = [$("#b1"), $("#b2"), $("#b3")], beatH = [0, 0, 0];
+  var BEAT_C = [0.5, 1.95, null]; /* centres in film space (frame heights); third set once S is known */
+  BEAT_C[2] = S[LAST] + 0.46;
+  var tags = $$("#tags li");
+  var W = 0, H = 0, dpr = 1, tall = false;
+  var frames = new Array(LAST + 1), ready = new Array(LAST + 1), nReady = 0;
+  var standin = new Image(); standin.onload = function () { dirty = true; };
+  var cur = 0, goal = 0, dirty = true, lastT = 0, dead = false;
+  var tmp = document.createElement("canvas"), tctx = tmp.getContext("2d");
+
+  /* ---------- layout ---------- */
+  function measure() {
+    W = innerWidth; H = innerHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    tall = W / H <= 1.5;
+    root.classList.toggle("tall", tall);
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    beats.forEach(function (b, i) { beatH[i] = b.offsetHeight; });
+    dirty = true;
+  }
+
+  function progressToFrame(p) {
+    if (!tall) return p * LAST;
+    var pts = [[0, 0], [.1, 14], [.36, 98], [.6, 117], [.74, 148], [.85, 182], [1, 192]];
+    for (var i = 1; i < pts.length; i++) {
+      if (p <= pts[i][0]) {
+        var a = pts[i - 1], b = pts[i];
+        return a[1] + (b[1] - a[1]) * (p - a[0]) / (b[0] - a[0]);
+      }
+    }
+    return LAST;
+  }
+  function readProgress() {
+    var tr = $("#top"), range = tr.offsetHeight - H;
+    var p = range > 0 ? -tr.getBoundingClientRect().top / range : 0;
+    goal = progressToFrame(clamp(p, 0, 1));
+  }
+
+  /* where the frame sits on screen for a given playhead */
+  function geom(f) {
+    var g = {};
+    if (!tall) {
+      g.fw = Math.max(W, H * 16 / 9); g.fh = g.fw * 9 / 16;
+      g.fx = W - g.fw; g.fy = (H - g.fh) / 2;
+      g.vt = 0; g.vh = H;
+    } else {
+      g.vt = H * 0.37; g.vh = H - g.vt;
+      g.fw = Math.max(W, g.vh * 16 / 9); g.fh = g.fw * 9 / 16;
+      g.fx = clamp(W / 2 - 0.645 * g.fw, W - g.fw, 0);
+      g.fy = g.vt + (g.vh - g.fh) / 2;
+    }
+    var s = lerpAt(S, f);
+    g.s = s;
+    g.top = g.fy; /* screen y of the top of the visible frame (film height s) */
+    var y1 = g.fy + lerpAt(E1, f) * g.fh, y2 = g.fy + lerpAt(E2, f) * g.fh;
+    if (tall) { /* once an edge has left the video, the colour above slides off the top */
+      if (f > 85)  y1 *= 1 - clamp((f - 85) / 11, 0, 1);
+      if (f > 171) y2 *= 1 - clamp((f - 171) / 11, 0, 1);
+    }
+    g.y1 = y1; g.y2 = y2;
+    return g;
+  }
+
+  function pick(i) {
+    for (var d = 0; d <= LAST; d++) {
+      if (i - d >= 0 && ready[i - d]) return frames[i - d];
+      if (i + d <= LAST && ready[i + d]) return frames[i + d];
+    }
+    return standin.complete && standin.naturalWidth ? standin : null;
+  }
+
+  /* ---------- draw ---------- */
+  function draw() {
+    var g = geom(cur), img = pick(Math.round(cur));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = "#9B1013"; ctx.fillRect(0, 0, W, H);
+    if (!tall) {
+      if (img) ctx.drawImage(img, g.fx, g.fy, g.fw, g.fh);
+    } else {
+      /* band colours, continued upward past the video */
+      var t0 = clamp(g.y1, 0, H), t1 = clamp(g.y2, 0, H);
+      ctx.fillStyle = "#FDE9AE"; if (t1 > t0) ctx.fillRect(0, t0, W, t1 - t0);
+      if (img) {
+        var tw = Math.round(W * dpr), th = Math.round(g.vh * dpr);
+        if (tmp.width !== tw || tmp.height !== th) { tmp.width = tw; tmp.height = th; }
+        tctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        tctx.globalCompositeOperation = "source-over";
+        tctx.clearRect(0, 0, W, g.vh);
+        tctx.drawImage(img, g.fx, g.fy - g.vt, g.fw, g.fh);
+        var gr = tctx.createLinearGradient(0, 0, 0, g.vh);
+        gr.addColorStop(0, "rgba(0,0,0,0)"); gr.addColorStop(0.24, "rgba(0,0,0,1)"); gr.addColorStop(1, "rgba(0,0,0,1)");
+        tctx.globalCompositeOperation = "destination-in";
+        tctx.fillStyle = gr; tctx.fillRect(0, 0, W, g.vh);
+        ctx.drawImage(tmp, 0, 0, tmp.width, tmp.height, 0, g.vt, W, g.vh);
+      }
+    }
+    place(g);
+  }
+
+  /* HTML that rides with the picture */
+  function place(g) {
+    nav.classList.toggle("on-butter", g.y1 < 46 && g.y2 > 46);
+    if (!tall) {
+      for (var i = 0; i < 3; i++) {
+        var y = g.fy + (BEAT_C[i] - g.s) * g.fh;
+        var o = clamp((y / H - 0.2) / 0.14, 0, 1);
+        var b = beats[i];
+        b.style.visibility = o > 0 ? "visible" : "hidden";
+        b.style.opacity = o;
+        b.style.clipPath = "";
+        b.style.transform = "translate3d(0," + (y - beatH[i] / 2).toFixed(1) + "px,0)";
+      }
+      var tagTop = g.fy + (S[96] - g.s) * g.fh, on = cur > 82 && cur < 130;
+      tags.forEach(function (li) {
+        var x = g.fx + li.dataset.x * g.fw, yy = tagTop + li.dataset.y * g.fh;
+        li.style.transform = "translate3d(" + x.toFixed(1) + "px," + (yy - li.offsetHeight / 2).toFixed(1) + "px,0)";
+        li.firstChild.style.width = (li.dataset.l * g.fw).toFixed(1) + "px";
+        li.classList.toggle("in", on);
+      });
+    } else {
+      var top = 66, bottom = H * 0.42;
+      var bands = [[-1e5, g.y1], [g.y1, g.y2], [g.y2, 1e5]];
+      for (var j = 0; j < 3; j++) {
+        var cT = clamp(bands[j][0] - top, 0, bottom - top), cB = clamp(bottom - bands[j][1], 0, bottom - top);
+        var bj = beats[j];
+        bj.style.opacity = ""; bj.style.transform = "";
+        bj.style.visibility = cT + cB >= bottom - top - 0.5 ? "hidden" : "visible";
+        bj.style.clipPath = "inset(" + cT.toFixed(1) + "px 0 " + cB.toFixed(1) + "px 0)";
+      }
+    }
+  }
+
+  /* ---------- loop ---------- */
+  function tick(t) {
+    if (dead) return;
+    var dt = lastT ? Math.min(t - lastT, 100) : 16; lastT = t;
+    readProgress();
+    var diff = goal - cur;
+    if (Math.abs(diff) > 0.05) { cur += diff * (1 - Math.exp(-dt / 85)); dirty = true; }
+    else if (diff !== 0) { cur = goal; dirty = true; }
+    if (dirty) { dirty = false; draw(); }
+    requestAnimationFrame(tick);
+  }
+
+  /* ---------- decoding the clip into images ---------- */
+  function workerSource() {
+    importScripts("https://unpkg.com/mp4box@0.5.2/dist/mp4box.all.min.js");
+    self.onmessage = async function (e) {
+      try {
+        var d = e.data, resp = await fetch(d.url);
+        if (!resp.ok) throw new Error("fetch " + resp.status);
+        var buf = await resp.arrayBuffer(); buf.fileStart = 0;
+        var file = MP4Box.createFile(), samples = [], track = null, desc = null;
+        file.onError = function (m) { self.postMessage({ error: String(m) }); };
+        file.onReady = function (info) {
+          track = info.videoTracks[0];
+          var entry = file.getTrackById(track.id).mdia.minf.stbl.stsd.entries[0];
+          var box = entry.avcC || entry.hvcC;
+          var ds = new DataStream(undefined, 0, DataStream.BIG_ENDIAN);
+          box.write(ds); desc = new Uint8Array(ds.buffer, 8);
+          file.setExtractionOptions(track.id, null, { nbSamples: 100000 });
+          file.start();
+        };
+        file.onSamples = function (id, user, s) { for (var i = 0; i < s.length; i++) samples.push(s[i]); };
+        file.appendBuffer(buf); file.flush();
+        if (!track || !samples.length) throw new Error("no samples");
+        var ts = samples.map(function (s) { return Math.round(1e6 * s.cts / s.timescale); }).sort(function (a, b) { return a - b; });
+        var index = new Map(); ts.forEach(function (t, i) { index.set(t, i); });
+        var cw = d.w, ch = d.h, oc = new OffscreenCanvas(cw, ch), octx = oc.getContext("2d");
+        var pending = 0, failed = null;
+        var dec = new VideoDecoder({
+          output: function (frame) {
+            var i = index.get(frame.timestamp);
+            octx.drawImage(frame, 0, 0, cw, ch); frame.close();
+            pending++;
+            oc.convertToBlob({ type: "image/jpeg", quality: d.q }).then(function (blob) {
+              pending--; self.postMessage({ i: i == null ? 0 : i, blob: blob });
+            });
+          },
+          error: function (err) { failed = err; self.postMessage({ error: String(err) }); }
+        });
+        dec.configure({ codec: track.codec, codedWidth: track.video.width, codedHeight: track.video.height, description: desc });
+        for (var k = 0; k < samples.length && !failed; k++) {
+          var s = samples[k];
+          while ((pending >= 6 || dec.decodeQueueSize > 10) && !failed) await new Promise(function (r) { setTimeout(r, 4); });
+          dec.decode(new EncodedVideoChunk({
+            type: s.is_sync ? "key" : "delta",
+            timestamp: Math.round(1e6 * s.cts / s.timescale),
+            duration: Math.round(1e6 * s.duration / s.timescale),
+            data: s.data
+          }));
+        }
+        await dec.flush();
+        while (pending > 0) await new Promise(function (r) { setTimeout(r, 8); });
+        self.postMessage({ done: true });
+      } catch (err) { self.postMessage({ error: String(err && err.message || err) }); }
+    };
+  }
+
+  /* if the clip cannot be decoded, fall back to the three stacked panels */
+  function giveUp() {
+    dead = true; root.classList.remove("scrub", "tall");
+    beats.forEach(function (b) { b.removeAttribute("style"); });
+    tags.forEach(function (t) { t.removeAttribute("style"); });
+    nav.classList.remove("on-butter");
+  }
+
+  function startFilm() {
+    standin.src = proxy(SCENES[0], 1600);
+    var small = innerWidth < 600;
+    var url = URL.createObjectURL(new Blob(["(" + workerSource.toString() + ")()"], { type: "text/javascript" }));
+    var w = new Worker(url);
+    w.onmessage = function (e) {
+      var m = e.data;
+      if (m.error) { console.warn("film:", m.error); if (!nReady) giveUp(); return; }
+      if (m.blob) {
+        var img = new Image(), i = m.i, u = URL.createObjectURL(m.blob);
+        img.onload = function () { frames[i] = img; ready[i] = true; nReady++; URL.revokeObjectURL(u); dirty = true; };
+        img.src = u;
+      }
+    };
+    w.onerror = function () { if (!nReady) giveUp(); };
+    w.postMessage({ url: CLIP, w: small ? 960 : 1600, h: small ? 540 : 900, q: 0.9 });
+  }
+
+  /* ---------- shop: box clips ---------- */
+  function setupBoxes() {
+    var vids = $$(".card video");
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting) { var v = e.target; if (!v.src) v.src = v.dataset.src; v.preload = "auto"; io.unobserve(v); }
+        });
+      }, { rootMargin: "600px" });
+      vids.forEach(function (v) { io.observe(v); });
+    } else vids.forEach(function (v) { v.src = v.dataset.src; v.preload = "auto"; });
+    function pop(card) {
+      if (reduce) return;
+      var v = $("video", card);
+      if (!v.src) { v.src = v.dataset.src; v.preload = "auto"; }
+      if (!v.paused && !v.ended) return;
+      v.currentTime = 0; v.playbackRate = 1.8;
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+    }
+    $$(".card").forEach(function (card) {
+      card.addEventListener("mouseenter", function (e) { if (e.pointerType !== "touch") pop(card); });
+      card.addEventListener("click", function (e) { if (!e.target.closest("button")) pop(card); });
+    });
+  }
+
+  /* ---------- bag ---------- */
+  var THUMB = {
+    spaghetti: CDN + "hf_20261219_094431_393f1149-78e8-49ab-b711-9df801ba0f3d.png",
+    rigatoni: CDN + "hf_20261219_094425_9e80cfc8-33b5-40a8-aad9-c713428ea7d4.png",
+    fusilli: CDN + "hf_20261219_094427_bf077ca7-221f-4dd8-9833-9e1deb4f7ac0.png"
+  };
+  var NAMES = { spaghetti: "Spaghetti", rigatoni: "Rigatoni", fusilli: "Fusilli" };
+  var bag = { spaghetti: 0, rigatoni: 0, fusilli: 0 };
+  var dlg = $("#bag"), live = $("#live");
+  var count = function () { return bag.spaghetti + bag.rigatoni + bag.fusilli; };
+  function renderBag() {
+    $("#bagn").textContent = count();
+    var ids = Object.keys(bag).filter(function (k) { return bag[k] > 0; });
+    var body = $("#bagbody");
+    if (!ids.length) { body.innerHTML = '<p class="bag-empty">Nothing in here yet. Spaghetti is a good place to start.</p>'; return; }
+    body.innerHTML = '<ul class="bag-rows">' + ids.map(function (id) {
+      return '<li><img src="' + proxy(THUMB[id], 96) + '" alt=""><span class="nm">' + NAMES[id] + '</span>' +
+        '<div class="qty"><button type="button" data-d="-1" data-id="' + id + '" aria-label="One fewer ' + NAMES[id] + '">&minus;</button>' +
+        '<span aria-live="polite">' + bag[id] + '</span>' +
+        '<button type="button" data-d="1" data-id="' + id + '" aria-label="One more ' + NAMES[id] + '">+</button></div></li>';
+    }).join("") + '</ul><div class="total"><span>Total</span><span>$' + count() * 9 + '</span></div><p class="note">Checkout opens soon.</p>';
+  }
+  function setupBag() {
+    $$(".card .add").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var card = btn.closest(".card"), id = card.dataset.id;
+        bag[id]++; renderBag();
+        live.textContent = ""; setTimeout(function () { live.textContent = card.dataset.name + " added to bag"; }, 30);
+        btn.textContent = "Added to bag";
+        clearTimeout(btn._t); btn._t = setTimeout(function () { btn.textContent = "Add to bag"; }, 1400);
+      });
+    });
+    $("#bagbtn").addEventListener("click", function () { renderBag(); if (!dlg.open) dlg.showModal(); });
+    $("#bagclose").addEventListener("click", function () { dlg.close(); });
+    dlg.addEventListener("click", function (e) {
+      var r = dlg.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
+      var b = e.target.closest && e.target.closest("[data-d]");
+      if (b) { bag[b.dataset.id] = Math.max(0, bag[b.dataset.id] + (+b.dataset.d)); renderBag(); }
+    });
+    renderBag();
+  }
+
+  /* ---------- go ---------- */
+  setupBoxes(); setupBag();
+  if (scrub) {
+    measure();
+    addEventListener("resize", measure);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+    readProgress(); cur = goal;
+    startFilm();
+    requestAnimationFrame(tick);
+  }
+})();
+</script>
+</body>
+</html>
