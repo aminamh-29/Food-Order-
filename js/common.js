@@ -12,6 +12,18 @@ const withOffer = m => m.offerPrice > 0 && m.offerPrice < m.price && (!m.offerDa
   ? { ...m, price: m.offerPrice, was: m.price } : m;
 const priceHtml = m => m.was ? `<s>${money(m.was)}</s> ${money(m.price)}` : money(m.price);
 
+const addButton = m => m.available === false
+  ? `<button type="button" class="btn small" disabled>Sold out</button>`
+  : `<button type="button" class="btn small" data-add="${escapeHtml(m.id)}">Add to Cart</button>`;
+const offerCard = m => `
+    <article class="offer">
+      <span class="off-tag">${Math.round((1 - m.price / m.was) * 100) || 1}% off</span>
+      <div class="pic">${picture(m)}</div>
+      <h4>${escapeHtml(m.name)}</h4>
+      <p class="offer-price">${priceHtml(m)}</p>
+      ${addButton(m)}
+    </article>`;
+
 // ---------- "added to cart" notice ----------
 let toastTimer;
 function toast(html, kind) {

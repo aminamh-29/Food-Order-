@@ -5,10 +5,6 @@ for (const [k, v] of Object.entries({ ...SHOP, freeAbove: money(SHOP.freeAbove) 
 
 let MENU = [], category = "All";
 
-const addButton = m => m.available === false
-  ? `<button type="button" class="btn small" disabled>Sold out</button>`
-  : `<button type="button" class="btn small" data-add="${escapeHtml(m.id)}">Add to Cart</button>`;
-
 function renderMenu() {
   const cats = ["All", ...new Set(MENU.map(m => m.cat).filter(Boolean))];
   $("#tabs").innerHTML = cats.map(c =>
@@ -40,24 +36,12 @@ function renderCategories() {
 function renderOffers() {
   const offers = MENU.filter(m => m.was && m.available !== false);
   $("#offers").hidden = !offers.length;
-  $("#offerRow").innerHTML = offers.map(m => `
-    <article class="offer">
-      <span class="off-tag">${Math.round((1 - m.price / m.was) * 100) || 1}% off</span>
-      <div class="pic">${picture(m)}</div>
-      <h4>${escapeHtml(m.name)}</h4>
-      <p class="offer-price">${priceHtml(m)}</p>
-      ${addButton(m)}
-    </article>`).join("");
+  $("#offerRow").innerHTML = offers.map(offerCard).join("");
 }
 
 function renderPage() {
   renderCategories();
   renderOffers();
-  document.querySelectorAll("[data-price]").forEach(el => {
-    const m = MENU.find(x => x.id === el.dataset.price);
-    el.hidden = !m || m.available === false;
-    if (m) el.querySelector("b").textContent = money(m.price);
-  });
   const byId = Object.fromEntries(MENU.map(m => [m.id, m]));
   document.querySelectorAll("[data-photo]").forEach(el => {
     const m = byId[el.dataset.photo];
