@@ -61,5 +61,6 @@ document.addEventListener("click", e => {
 $("#search").addEventListener("input", e => { query = e.target.value; render(); });
 
 Cart.badge();
+if (location.hash === "#search") $("#search").focus();
 Store.getMenu().then(items => { MENU = items; render(); })
   .catch(() => { $("#menuList").innerHTML = `<p class="empty">Could not load the menu. Check your connection and refresh.</p>`; });

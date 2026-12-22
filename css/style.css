@@ -17,7 +17,7 @@
   --sans: Poppins, "Segoe UI", sans-serif;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; scroll-behavior: smooth; scroll-padding-top: 64px; color-scheme: dark; -webkit-text-size-adjust: 100%; }
+html { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; scroll-behavior: smooth; scroll-padding-top: 92px; color-scheme: dark; -webkit-text-size-adjust: 100%; }
 body { font-family: var(--sans); background: radial-gradient(ellipse 90% 60% at 15% 0%, rgba(122, 36, 39, .55), transparent 70%), radial-gradient(ellipse 80% 50% at 90% 100%, rgba(104, 28, 28, .5), transparent 70%), var(--wine); background-attachment: fixed; color: var(--cream); line-height: 1.7; -webkit-font-smoothing: antialiased; }
 [hidden] { display: none !important; }
 .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
@@ -40,31 +40,13 @@ a { color: inherit; }
 /* top strip + header */
 .topbar { color: var(--muted); font-size: .68rem; letter-spacing: 1.2px; padding: 9px 0; border-bottom: 1px solid var(--line); }
 .topbar .wrap, .footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 20px; }
-.header .wrap { position: relative; display: flex; justify-content: center; padding-block: 26px 12px; }
 .brand { text-decoration: none; color: inherit; line-height: 1; text-align: center; }
 .brand strong { font-family: var(--script); font-weight: 400; font-size: 2.7rem; letter-spacing: .5px; }
 .brand em { color: var(--gold); font-style: normal; margin-left: 6px; }
 .brand small { display: block; font-size: .6rem; letter-spacing: 4.5px; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
-.cart-btn { position: absolute; right: 24px; top: 50%; transform: translateY(-30%); text-decoration: none; text-transform: uppercase; letter-spacing: 2px; font-size: .68rem; font-weight: 700; color: var(--cream); padding: 6px 0; border-bottom: 1px solid var(--gold); }
 .badge { display: inline-block; min-width: 20px; background: var(--gold); color: var(--deep); border-radius: 20px; font-size: .68rem; line-height: 20px; text-align: center; margin-left: 6px; padding: 0 5px; letter-spacing: 0; }
 
-.nav { position: sticky; top: 0; z-index: 5; background: rgba(74, 16, 19, .92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-.nav .wrap { display: flex; justify-content: center; gap: clamp(14px, 4vw, 44px); padding-block: 13px; }
-.nav a { color: var(--muted); text-decoration: none; font-size: .68rem; letter-spacing: 2.4px; text-transform: uppercase; white-space: nowrap; transition: color .2s; }
-.nav a:hover { color: var(--gold); }
 
-/* hero */
-.hero { background: radial-gradient(ellipse at 75% 40%, rgba(140, 40, 42, .6), transparent 65%); }
-.hero .wrap { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 56px; min-height: 600px; padding-block: 64px; }
-.hero h1 { font-family: var(--display); font-weight: 400; font-size: clamp(4.6rem, 10.5vw, 8.4rem); line-height: .9; letter-spacing: -1px; }
-.hero h1 em { display: block; font-style: normal; background: linear-gradient(180deg, #fff7e8 10%, #f0cf9d 55%, var(--gold) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; filter: drop-shadow(0 8px 22px rgba(0, 0, 0, .38)); padding-bottom: .06em; }
-.hero h1 span { display: block; font-family: var(--serif); font-style: italic; font-weight: 500; font-size: .26em; letter-spacing: 6px; text-transform: uppercase; color: var(--gold); margin-top: 22px; }
-.hero h1 span::before { content: ""; display: inline-block; width: 44px; height: 1px; background: var(--gold); vertical-align: middle; margin-right: 16px; }
-.hero p { margin: 28px 0 40px; max-width: 360px; color: #ecd9c6; font-weight: 300; font-size: 1.08rem; line-height: 1.75; }
-.hero-art { justify-self: center; width: min(420px, 100%); }
-.hero-art img { height: auto; aspect-ratio: 4 / 5; border-radius: 18px; object-fit: cover; transform: rotate(1.6deg); transition: transform .5s ease; box-shadow: 0 40px 90px rgba(0, 0, 0, .55), 0 0 0 1px rgba(220, 180, 138, .35), 0 0 0 10px rgba(255, 255, 255, .04); }
-.hero-art img:hover { transform: rotate(0deg) scale(1.02); }
-.hero .btn.primary { padding: 16px 40px; box-shadow: 0 12px 30px rgba(0, 0, 0, .35); }
 
 .script { font-family: var(--display); font-weight: 400; font-size: clamp(2rem, 4.6vw, 3rem); letter-spacing: .5px; line-height: 1.15; }
 .script::after { content: ""; display: block; width: 36px; height: 1px; background: var(--gold); margin: 16px auto 0; }
@@ -161,14 +143,8 @@ a { color: inherit; }
   .hide-sm { display: none; }
   .topbar .wrap { justify-content: center; }
   .topbar .wrap span:last-child { display: none; }
-  .header .wrap { padding-block: 22px 10px; }
   .brand strong { font-size: 2.3rem; }
-  .cart-btn { right: 18px; }
   .wrap { padding: 0 20px; }
-  .nav .wrap { justify-content: flex-start; overflow-x: auto; scrollbar-width: none; gap: 26px; }
-  .hero .wrap { grid-template-columns: 1fr; gap: 36px; min-height: 0; padding-block: 44px 56px; text-align: center; }
-  .hero p { margin-inline: auto; }
-  .hero-art { order: -1; width: min(270px, 70%); }
   .favourites, .menu { padding: 64px 0; }
   .story { padding: 72px 0; }
   .fav-layout, .story .wrap { grid-template-columns: 1fr; gap: 40px; }
@@ -236,11 +212,6 @@ a { color: inherit; }
 .toast.error { border-left-color: #b3261e; }
 .toast.error .tick { background: #b3261e; }
 .toast.error span:last-child { font-weight: 500; }
-@media (max-width: 760px) {
-  /* phone: the top navigation wraps instead of hiding links off-screen */
-  .nav .wrap { flex-wrap: wrap; justify-content: center; overflow: visible; gap: 2px 16px; padding-block: 10px; }
-  .nav a { font-size: .64rem; letter-spacing: 1.8px; padding: 6px 2px; }
-}
 /* bigger, easier-to-tap buttons on touch screens and phones */
 @media (pointer: coarse), (max-width: 760px) {
   .btn.small, #menu .card .row .btn, .menu-item .btn.small { min-height: 42px; display: inline-flex; align-items: center; justify-content: center; }

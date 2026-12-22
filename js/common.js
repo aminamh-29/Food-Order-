@@ -197,3 +197,12 @@ if (!Store.live) {
   });
 }
 document.addEventListener("DOMContentLoaded", Cart.badge);
+// "Call" button in the header: the first number in SHOP.phone.
+document.addEventListener("DOMContentLoaded", () => {
+  const first = SHOP.phone.split("|")[0].trim();
+  document.querySelectorAll("[data-call]").forEach(el => {
+    el.href = "tel:" + first.replace(/[^+\d]/g, "");
+    el.querySelector("b").textContent = first;
+    el.setAttribute("aria-label", "Call " + first);
+  });
+});

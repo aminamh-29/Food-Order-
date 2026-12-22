@@ -30,7 +30,20 @@ function renderMenu() {
     </article>`).join("") || `<p class="empty">Nothing here yet.</p>`;
 }
 
+function renderCategories() {
+  const cats = [...new Set(MENU.map(m => m.cat).filter(Boolean))];
+  $("#cats").innerHTML = cats.map(c =>
+    `<a href="menu.html?cat=${encodeURIComponent(c)}"><span class="ring">${categoryIcon(c)}</span>${escapeHtml(c)}</a>`).join("");
+  $("#categories").hidden = !cats.length;
+}
+
 function renderPage() {
+  renderCategories();
+  document.querySelectorAll("[data-price]").forEach(el => {
+    const m = MENU.find(x => x.id === el.dataset.price);
+    el.hidden = !m || m.available === false;
+    if (m) el.querySelector("b").textContent = money(m.price);
+  });
   const byId = Object.fromEntries(MENU.map(m => [m.id, m]));
   document.querySelectorAll("[data-photo]").forEach(el => {
     const m = byId[el.dataset.photo];
