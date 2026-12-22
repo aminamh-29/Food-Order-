@@ -178,13 +178,13 @@ document.addEventListener("change", e => {
 
 // ---------- menu ----------
 async function loadMenu() {
-  try { menu = await Store.getMenu(); } catch (err) { $("#menuList").innerHTML = `<p class="err">Couldn't load menu: ${escapeHtml(err.message)}</p>`; return; }
+  try { menu = await Store.getMenu(true); } catch (err) { $("#menuList").innerHTML = `<p class="err">Couldn't load menu: ${escapeHtml(err.message)}</p>`; return; }
   $("#seed").hidden = $("#seedHint").hidden = !Store.usingDefaults;
   $("#cats").innerHTML = [...new Set(menu.map(m => m.cat))].map(c => `<option value="${escapeHtml(c)}">`).join("");
   $("#menuList").innerHTML = menu.map(m => `
     <div class="mrow${m.available === false ? " off" : ""}">
       <div class="thumb">${picture(m)}</div>
-      <div><b>${escapeHtml(m.name)}</b><small>${escapeHtml(m.cat || "")} · ${money(m.price)}${m.available === false ? " · Sold out" : ""}${m.fav ? " · ★" : ""}</small></div>
+      <div><b>${escapeHtml(m.name)}</b><small>${escapeHtml(m.cat || "")} · ${money(m.price)}${m.offerPrice ? ` · Offer ${money(m.offerPrice)}` : ""}${m.available === false ? " · Sold out" : ""}${m.fav ? " · ★" : ""}</small></div>
       <button type="button" class="btn small" data-edit="${escapeHtml(m.id)}">Edit</button>
       <button type="button" class="rm" data-del="${escapeHtml(m.id)}">Delete</button>
     </div>`).join("");
@@ -214,6 +214,8 @@ function openItem(m) {
   $("#itemTitle").textContent = m ? "Edit item" : "Add item";
   $("#itemErr").textContent = "";
   f.name.value = m?.name || ""; f.cat.value = m?.cat || ""; f.price.value = m?.price ?? "";
+  f.offerPrice.value = m?.offerPrice ?? "";
+  f.querySelectorAll('[name="day"]').forEach(c => c.checked = !!m?.offerDays?.includes(Number(c.value)));
   f.desc.value = m?.desc || ""; f.photo.value = m?.photo || "";
   f.available.checked = m ? m.available !== false : true; f.fav.checked = !!m?.fav;
   showPreview();
@@ -246,6 +248,8 @@ $("#itemForm").addEventListener("submit", async e => {
   const f = e.target;
   const price = Math.round(Number(f.price.value));
   if (!(price > 0)) { $("#itemErr").textContent = "Enter a price above zero."; return; }
+  const offerPrice = Math.round(Number(f.offerPrice.value));
+  if (f.offerPrice.value && !(offerPrice > 0 && offerPrice < price)) { $("#itemErr").textContent = "The offer price must be above zero and below the normal price."; return; }
   const name = f.name.value.trim();
   const id = editing?.id || (name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "item") + "-" + Date.now().toString(36).slice(-4);
   const item = {
@@ -254,6 +258,10 @@ $("#itemForm").addEventListener("submit", async e => {
     available: f.available.checked, fav: f.fav.checked,
     pos: editing?.pos ?? (menu.reduce((mx, m) => Math.max(mx, m.pos ?? 0), 0) + 1)
   };
+  if (f.offerPrice.value) {
+    item.offerPrice = offerPrice;
+    item.offerDays = [...f.querySelectorAll('[name="day"]:checked')].map(c => Number(c.value));
+  }
   if (!item.photo) item.art = editing?.art || "roll";   // illustration if there is no photo
   try {
     if (Store.usingDefaults) await Store.seedMenu();   // first edit copies the starter menu into the database

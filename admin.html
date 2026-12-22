@@ -90,6 +90,16 @@
       <label>Category<input name="cat" required maxlength="30" list="cats" placeholder="Rolls, Snacks, Drinks..."></label>
       <datalist id="cats"></datalist>
       <label>Price (₹)<input name="price" type="number" min="1" max="100000" step="1" required inputmode="numeric"></label>
+      <label>Offer price (₹) <small>(leave empty for no offer)</small><input name="offerPrice" type="number" min="1" max="100000" step="1" inputmode="numeric"></label>
+      <fieldset class="days"><legend>Offer days <small>(none ticked = every day)</small></legend>
+        <label><input type="checkbox" name="day" value="1">Mon</label>
+        <label><input type="checkbox" name="day" value="2">Tue</label>
+        <label><input type="checkbox" name="day" value="3">Wed</label>
+        <label><input type="checkbox" name="day" value="4">Thu</label>
+        <label><input type="checkbox" name="day" value="5">Fri</label>
+        <label><input type="checkbox" name="day" value="6">Sat</label>
+        <label><input type="checkbox" name="day" value="0">Sun</label>
+      </fieldset>
       <label>Description<input name="desc" maxlength="140"></label>
       <label>Photo <small>(upload, or paste an image link / path such as images/samosa.jpg)</small>
         <input name="photoFile" type="file" accept="image/*">

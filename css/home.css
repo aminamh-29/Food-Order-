@@ -70,3 +70,15 @@
   .cats .ring { width: 66px; height: 66px; }
   .cats .ring svg { width: 46px; height: 46px; }
 }
+
+/* today's offers (hidden when there are none) */
+.offers { text-align: center; padding: 10px 0 64px; }
+.offers h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); margin-bottom: 28px; }
+.offer-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+.offer { position: relative; width: 210px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 14px 18px; border-radius: 16px; background: #fff; box-shadow: 0 14px 34px rgba(90, 21, 25, .1); }
+.offer .pic { width: 100%; aspect-ratio: 1; overflow: hidden; border-radius: 12px; }
+.offer .pic img, .offer .pic svg { width: 100%; height: 100%; object-fit: cover; }
+.offer h4 { font-size: 1rem; line-height: 1.3; flex: 1; }
+.offer-price { font-weight: 600; font-size: 1.15rem; color: var(--accent); }
+.off-tag { position: absolute; top: 8px; left: 8px; z-index: 1; background: #5f7a2a; color: #fff; border-radius: 99px; padding: 3px 10px; font-size: .68rem; font-weight: 700; text-transform: uppercase; }
+@media (max-width: 760px) { .offer-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .offer { width: auto; padding: 10px 10px 14px; } }

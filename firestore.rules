@@ -17,6 +17,8 @@ service cloud.firestore {
     //   - available: bool (optional)
     //   - fav: bool (optional)
     //   - pos: number (optional) - sort position
+    //   - offerPrice: number (optional, below price)
+    //   - offerDays: list (optional, weekdays 0-6, Sunday = 0; empty = every day)
     //
     // Collection: orders          Document ID: order number (string, = data.id)
     //   - id: string (required, = document id)
@@ -67,7 +69,7 @@ service cloud.firestore {
 
     function isValidMenuItem(data, docId) {
       return data.keys().hasAll(['id', 'name', 'cat', 'price'])
-        && data.keys().hasOnly(['id', 'name', 'cat', 'price', 'desc', 'photo', 'art', 'available', 'fav', 'pos'])
+        && data.keys().hasOnly(['id', 'name', 'cat', 'price', 'desc', 'photo', 'art', 'available', 'fav', 'pos', 'offerPrice', 'offerDays'])
         && data.id == docId
         && isStr(data.name, 1, 60)
         && isStr(data.cat, 1, 30)
@@ -77,7 +79,9 @@ service cloud.firestore {
         && isOptStr(data, 'art', 20)
         && (!('available' in data) || data.available is bool)
         && (!('fav' in data) || data.fav is bool)
-        && (!('pos' in data) || data.pos is number);
+        && (!('pos' in data) || data.pos is number)
+        && (!('offerPrice' in data) || (data.offerPrice is number && data.offerPrice > 0 && data.offerPrice < data.price))
+        && (!('offerDays' in data) || (data.offerDays is list && data.offerDays.hasOnly([0, 1, 2, 3, 4, 5, 6])));
     }
 
     function isValidNewOrder(data, docId) {

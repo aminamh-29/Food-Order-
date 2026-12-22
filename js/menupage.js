@@ -32,7 +32,7 @@ function render() {
         <article class="menu-item${i % 2 ? " flip" : ""}${m.available === false ? " off" : ""}">
           <div class="pic">${picture(m)}</div>
           <div class="info"><h4>${escapeHtml(m.name)}</h4>${m.fav ? `<span class="tag">Signature</span>` : ""}<p>${escapeHtml(m.desc || "")}</p>
-            <div class="buy"><b>${money(m.price)}</b>${control(m)}</div></div>
+            <div class="buy"><b>${priceHtml(m)}</b>${control(m)}</div></div>
         </article>`;
   $("#menuList").innerHTML = cats.map(c => {
     const items = matches.filter(m => (m.cat || "Other") === c);

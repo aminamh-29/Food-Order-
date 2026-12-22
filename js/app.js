@@ -26,7 +26,7 @@ function renderMenu() {
       <h4>${escapeHtml(m.name)}</h4>
       <div class="pic">${picture(m)}</div>
       <p>${escapeHtml(m.desc || "")}</p>
-      <div class="row"><b>${money(m.price)}</b>${addButton(m)}</div>
+      <div class="row"><b>${priceHtml(m)}</b>${addButton(m)}</div>
     </article>`).join("") || `<p class="empty">Nothing here yet.</p>`;
 }
 
@@ -37,8 +37,22 @@ function renderCategories() {
   $("#categories").hidden = !cats.length;
 }
 
+function renderOffers() {
+  const offers = MENU.filter(m => m.was && m.available !== false);
+  $("#offers").hidden = !offers.length;
+  $("#offerRow").innerHTML = offers.map(m => `
+    <article class="offer">
+      <span class="off-tag">${Math.round((1 - m.price / m.was) * 100) || 1}% off</span>
+      <div class="pic">${picture(m)}</div>
+      <h4>${escapeHtml(m.name)}</h4>
+      <p class="offer-price">${priceHtml(m)}</p>
+      ${addButton(m)}
+    </article>`).join("");
+}
+
 function renderPage() {
   renderCategories();
+  renderOffers();
   document.querySelectorAll("[data-price]").forEach(el => {
     const m = MENU.find(x => x.id === el.dataset.price);
     el.hidden = !m || m.available === false;
@@ -54,7 +68,7 @@ function renderPage() {
   $("#favRow").innerHTML = favs.map(m => `
     <figure>
       <div class="pic">${picture(m)}</div>
-      <figcaption>${escapeHtml(m.name)}<span>${money(m.price)}</span>${addButton(m)}</figcaption>
+      <figcaption>${escapeHtml(m.name)}<span>${priceHtml(m)}</span>${addButton(m)}</figcaption>
     </figure>`).join("");
   renderMenu();
 }

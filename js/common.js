@@ -4,6 +4,14 @@ const money = n => SHOP.currency + n;
 const escapeHtml = s => String(s ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const picture = m => m.photo ? `<img src="${escapeHtml(m.photo)}" alt="${escapeHtml(m.name)}">` : ART.draw(m.art || "roll");
 
+// ---------- daily offers ----------
+// An item can carry offerPrice plus offerDays (0 = Sunday ... 6 = Saturday; none ticked = every day).
+// The day is the cafe's (India) day, whatever the customer's device is set to.
+const shopDay = () => new Date(Date.now() + 5.5 * 3600000).getUTCDay();
+const withOffer = m => m.offerPrice > 0 && m.offerPrice < m.price && (!m.offerDays?.length || m.offerDays.includes(shopDay()))
+  ? { ...m, price: m.offerPrice, was: m.price } : m;
+const priceHtml = m => m.was ? `<s>${money(m.was)}</s> ${money(m.price)}` : money(m.price);
+
 // ---------- "added to cart" notice ----------
 let toastTimer;
 function toast(html, kind) {
@@ -93,12 +101,14 @@ const Store = (() => {
     usingDefaults: false,
     DEMO_PASSWORD: "demo123",
 
-    async getMenu() {
+    // Customers get today's prices; the admin page passes raw = true to edit the stored ones.
+    async getMenu(raw) {
       let items;
       if (live) items = (await db.collection("menu").get()).docs.map(d => ({ ...d.data(), id: d.id }));
       else items = read("frc-menu", []);
       S.usingDefaults = !items.length;
-      return S.usingDefaults ? DEFAULT_MENU.map((m, i) => ({ ...m, pos: i })) : items.sort(byPos);
+      const list = S.usingDefaults ? DEFAULT_MENU.map((m, i) => ({ ...m, pos: i })) : items.sort(byPos);
+      return raw ? list : list.map(withOffer);
     },
     async saveMenuItem(item) {
       if (live) return db.collection("menu").doc(item.id).set(item);
